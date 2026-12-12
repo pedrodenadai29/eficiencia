@@ -1,6 +1,6 @@
 # Gestão de Eficiência
 
-**Classificação:** sistema interno · **Visibilidade recomendada:** privada · **Baseline:** E102 · **Branch principal:** `main`
+**Classificação:** sistema interno · **Visibilidade:** pública · **Baseline:** E102 · **Branch principal:** `main`
 
 ## Visão geral
 
