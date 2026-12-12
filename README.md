@@ -1,104 +1,50 @@
-# Gestão de Eficiência — E102
+# Gestão de Eficiência
+
+**Classificação:** sistema interno · **Baseline:** E102 · **Branch principal:** `main`
+
+## Visão geral
 
 Sistema web de apoio à gestão de eficiência e capacidade produtiva, com visões gerencial e operacional, cadastros industriais, importações, apontamentos e movimentações de colaboradores entre setores.
 
-## Escopo funcional
+## Funcionalidades
 
-- **Gestão gerencial:** acompanhamento de metas, produção, eficiência, capacidade e efetivo por fábrica, setor, produto e período.
-- **Visão operacional:** consulta de produtos e apontamentos por setor e turno.
-- **Cadastros mestres:** fábricas, setores, cargos, colaboradores, produtos/roteiros e usuários.
-- **Importações:** seis categorias com modelos CSV UTF-8 e XLSX — produção diária, fábricas, setores, cargos, colaboradores e tempos de roteiro.
-- **Empréstimos entre setores:** solicitação, disponibilização, aceite/liberação, acompanhamento e histórico, com restrições por perfil e setor.
-- **Relatórios:** exportação gerencial em Excel e PDF.
-- **Assistente local:** consulta orientada ao conteúdo e às regras documentadas do sistema.
-- **Acesso por perfil:** Gerencial, Engenharia de Processos e Fábrica/setor, com escopo aplicado no servidor no modo compartilhado.
+- Acompanhamento de metas, produção, eficiência, capacidade e efetivo por fábrica, setor, produto e período.
+- Consulta operacional por setor e turno.
+- Cadastros de fábricas, setores, cargos, colaboradores, produtos/roteiros e usuários.
+- Importação de produção diária, fábricas, setores, cargos, colaboradores e tempos de roteiro por CSV UTF-8/XLSX.
+- Solicitações, ofertas, aceite/liberação e histórico de empréstimos entre setores, com restrições por perfil.
+- Relatórios gerenciais em Excel/PDF e assistente local de consulta.
+- Perfis Gerencial, Engenharia de Processos e Fábrica/setor; no modo compartilhado, o escopo é validado no servidor.
 
-## Versão e baseline
+## Tecnologias e arquitetura
 
-- **Versão da aplicação:** E102.
-- **Fonte:** pasta `facchini-eficiencia` de PROJETOS DIGITAIS.
-- **Persistência compartilhada:** SQLite no servidor local.
-- **Simulação:** dados sintéticos no navegador, isolados da base do servidor.
+HTML5, CSS3 e JavaScript modular; Python 3.10+ com servidor HTTP e SQLite; CSV UTF-8/XLSX. A aplicação separa a simulação local da persistência compartilhada no servidor. Cookies de sessão HttpOnly e autorização no servidor são utilizados no modo compartilhado.
 
-## Tecnologias
+## Requisitos e execução
 
-- HTML5, CSS3 e JavaScript modular.
-- Python 3.10+ com biblioteca padrão para o servidor HTTP e SQLite.
-- CSV UTF-8 e XLSX para importação/exportação.
-- Cookies de sessão HttpOnly e validação de perfil no servidor no modo compartilhado.
+**Simulação local:** extraia o repositório e abra `index.html` no Chrome/Edge. A simulação utiliza dados sintéticos no armazenamento local do navegador.
 
-## Executar a simulação local
+**Servidor compartilhado no Windows:** configure as variáveis de ambiente `EFICIENCIA_GERENCIAL_SENHA` e `EFICIENCIA_PROCESSOS_SENHA` e execute `INICIAR_EFICIENCIA.bat`. Endereço padrão: `http://127.0.0.1:8003`.
 
-Para visualizar o cenário sintético sem iniciar o servidor:
+Alternativamente, execute `python servidor.py --host 127.0.0.1 --port 8003`. O banco SQLite é criado em `dados/eficiencia.sqlite3`; a base de simulação não é copiada para o servidor.
 
-1. Extraia o repositório completo.
-2. Abra `index.html` no Chrome ou Edge.
-3. A simulação utiliza armazenamento local do navegador e dados fictícios.
+## Configuração
 
-A simulação não é a base compartilhada do servidor e não deve ser confundida com dados operacionais reais.
+A senha complementar da simulação pode ser definida em `config.js`, a partir de `config.example.js`. Essa proteção é exclusivamente local e não substitui autenticação/autorização do servidor. Não há senhas padrão embutidas no código versionado.
 
-## Executar o servidor compartilhado no Windows
+## Dados, segurança e privacidade
 
-### Requisitos
+Bancos, backups, logs, importações operacionais e configurações locais ficam fora do Git. A importação de produção diária pode sincronizar a base completa e remover registros ausentes do arquivo; consulte `docs/IMPORTACOES.md` antes de utilizá-la. A integração TEEP/HCM está em modo mock nesta baseline. Não exponha o servidor à rede sem revisar TLS, autenticação, autorização, firewall e backup.
 
-- Windows.
-- Python 3.10 ou superior.
-- Variáveis de ambiente de acesso configuradas antes da inicialização.
+## Testes e documentação
 
-### Configurar credenciais do servidor
-
-O código não mantém mais senhas padrão. Configure as variáveis no ambiente do Windows ou na sessão do PowerShell:
-
-```powershell
-$env:EFICIENCIA_GERENCIAL_SENHA = Read-Host "Senha Gerencial"
-$env:EFICIENCIA_PROCESSOS_SENHA = Read-Host "Senha Engenharia de Processos"
-.\INICIAR_EFICIENCIA.bat
-```
-
-As senhas são mantidas no ambiente do processo e não devem ser gravadas no Git, no README, em planilhas ou em arquivos compartilhados. Para execução por duplo clique, configure as variáveis no ambiente de usuário/servidor antes de abrir o inicializador.
-
-### Inicializar
-
-Execute `INICIAR_EFICIENCIA.bat`. O sistema será servido em:
-
-`http://127.0.0.1:8003`
-
-Alternativamente:
-
-```bash
-python servidor.py --host 127.0.0.1 --port 8003
-```
-
-O banco SQLite é criado em `dados/eficiencia.sqlite3` na primeira execução. A base de simulação do navegador não é copiada para o banco do servidor.
-
-## Acesso de edição local
-
-A senha complementar de edição da simulação é configurada em `config.js`. Copie `config.example.js` para `config.js` e informe uma senha local. O arquivo `config.js` é ignorado pelo Git.
-
-Esse bloqueio é executado no navegador e não substitui autenticação/autorização no servidor. Não utilize uma senha cliente como proteção de dados reais.
-
-## Modelos de importação
-
-Os diretórios `modelos/` e a raiz contêm modelos vazios em CSV/XLSX. Consulte [docs/IMPORTACOES.md](docs/IMPORTACOES.md) antes de importar.
-
-**Atenção:** a importação de produção diária é uma sincronização completa. Registros ausentes no arquivo podem ser removidos após as confirmações previstas no sistema. Não utilize um recorte parcial quando a intenção for preservar a base completa.
-
-## Integrações e limites
-
-- O código contém pontos de integração preparados para TEEP/HCM, mas a configuração recebida está em modo `mock`; não há integração real homologada nesta baseline.
-- O servidor está configurado para escuta local em `127.0.0.1`. Não o exponha à rede sem revisar TLS, autenticação, autorização, firewall, backup e configuração de produção.
-- O sistema é uma ferramenta de apoio ao planejamento. Recomendações de capacidade, efetivo, horas extras e empréstimos não substituem aprovação gerencial ou regras formais de RH.
+Consulte `PROJECT_CONTEXT.md`, `CHANGELOG.md`, `docs/REQUISITOS_ATUAIS.json`, `docs/IMPORTACOES.md` e as evidências de `docs/`. As validações registradas correspondem à baseline indicada; uma publicação no GitHub não equivale a homologação de produção.
 
 ## Estrutura principal
 
-- `index.html`: shell e estrutura da aplicação.
-- `script.js`, `emprestimos.js`, `engenharia-processos.js`, `autenticacao.js`, `operacao-manual.js`: regras e fluxos.
+- `index.html`: shell da aplicação.
+- `script.js` e módulos JS: autenticação, empréstimos, operação manual, engenharia e interface.
 - `compartilhamento.js` e `servidor.py`: comunicação e persistência compartilhada.
-- `sistema.css` e módulos de interface: apresentação visual.
-- `assets/`: imagem de fundo e favicon.
+- `sistema.css`, `assets/`: interface e recursos visuais.
 - `modelos/`: modelos de importação.
-- `docs/`: requisitos, importações e evidências da baseline de origem.
-
-## Segurança e dados
-
-Bancos SQLite, backups, logs, importações operacionais e configurações locais não são distribuídos neste repositório. O `.gitignore` protege esses caminhos para evitar inclusão acidental. Antes de executar em um ambiente corporativo, configure credenciais exclusivas, backup, acesso mínimo e controles de rede.
+- `docs/`: requisitos, importações e evidências.
