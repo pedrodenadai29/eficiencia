@@ -49,7 +49,7 @@
     "Ampliar para 10 fábricas, 100 setores e 100 roteiros; gerar dados fictícios dos novos setores para os últimos 12 meses; preservar a amplitude histórica original em nova simulação isolada, sem registros futuros.",
     "Autenticar cada acesso operacional por fábrica, setor e senha; não permitir conta de fábrica genérica.",
     "Apenas Engenharia de Processos pode administrar o cadastro de acessos e senhas por fábrica e setor.",
-    "Utilizar o nome exato do setor como senha inicial de homologação; permitir senha independente posterior para cada vínculo.",
+    "Configurar credenciais independentes para cada vínculo por fluxo administrativo autorizado; não utilizar senhas padrão em ambientes públicos ou produtivos.",
     "Permitir consulta de eficiência dos demais setores da mesma fábrica sem conceder autoridade operacional sobre eles.",
     "Somente o setor competente em cada etapa pode decidir a movimentação; o solicitante não pode aprovar por outro setor.",
     "Restringir acompanhamento, recebimentos e histórico do perfil Fábrica aos movimentos em que o setor autenticado é origem ou destino. Preservar alcance global dos perfis gerenciais.",
@@ -107,7 +107,7 @@
       "apontamento": "somente setor autenticado para perfil factory",
       "migracao": "backup SQLite e desativação de contas genéricas/sem credenciais válidas",
       "simulacao_access_version": 2,
-      "senha_inicial": "nome exato do setor; somente homologação"
+      "senha_inicial": "não definida no código; credenciais configuradas por administrador"
     }
   },
   "notas_e094": {
