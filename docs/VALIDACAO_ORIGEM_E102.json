@@ -1,0 +1,159 @@
+{
+  "versao": "E102",
+  "baseline": "Sistema_Eficiencia_E101(1).zip",
+  "api_http": {
+    "ambiente": "servidor Python HTTP e SQLite temporário",
+    "verificacoes_aprovadas": 31,
+    "verificacoes_total": 31,
+    "checks": [
+      {
+        "teste": "Migração bloqueia conta genérica e preserva registro",
+        "ok": true
+      },
+      {
+        "teste": "Backup da migração criado",
+        "ok": true
+      },
+      {
+        "teste": "Cadastro migrado válido",
+        "ok": true
+      },
+      {
+        "teste": "Lista de fábricas e setores sem credenciais",
+        "ok": true
+      },
+      {
+        "teste": "Login fábrica/setor válido",
+        "ok": true
+      },
+      {
+        "teste": "Consulta da eficiência de todos os setores da fábrica",
+        "ok": true
+      },
+      {
+        "teste": "Histórico somente do setor autenticado",
+        "ok": true
+      },
+      {
+        "teste": "Saldo de empréstimos de outros setores preservado para eficiência",
+        "ok": true
+      },
+      {
+        "teste": "Credenciais não retornadas ao setor",
+        "ok": true
+      },
+      {
+        "teste": "Senha independente por fábrica",
+        "ok": true
+      },
+      {
+        "teste": "Conta genérica não autentica",
+        "ok": true
+      },
+      {
+        "teste": "Senha de outro setor recusada",
+        "ok": true
+      },
+      {
+        "teste": "Login do setor cedente",
+        "ok": true
+      },
+      {
+        "teste": "Setor solicita apoio ao outro",
+        "ok": true
+      },
+      {
+        "teste": "Solicitante não pode se passar pelo cedente",
+        "ok": true
+      },
+      {
+        "teste": "Solicitante não aprova o próprio pedido",
+        "ok": true
+      },
+      {
+        "teste": "Cedente aprova e registra a liberação",
+        "ok": true
+      },
+      {
+        "teste": "Receptor registra devolução",
+        "ok": true
+      },
+      {
+        "teste": "Apontamento em outro setor bloqueado",
+        "ok": true
+      },
+      {
+        "teste": "Apontamento no próprio setor permitido",
+        "ok": true
+      },
+      {
+        "teste": "Senha gerencial confirmada no servidor",
+        "ok": true
+      },
+      {
+        "teste": "Gerencial enxerga todas as movimentações",
+        "ok": true
+      },
+      {
+        "teste": "Gerencial não altera credenciais",
+        "ok": true
+      },
+      {
+        "teste": "Gerencial não administra cadastros de acesso",
+        "ok": true
+      },
+      {
+        "teste": "Login Processos",
+        "ok": true
+      },
+      {
+        "teste": "Processos configura senha de homologação curta",
+        "ok": true
+      },
+      {
+        "teste": "Processos configura senha independente",
+        "ok": true
+      },
+      {
+        "teste": "Processos salva alteração de acesso",
+        "ok": true
+      },
+      {
+        "teste": "Sessão antiga invalidada após alteração da senha",
+        "ok": true
+      },
+      {
+        "teste": "Senha anterior não autentica",
+        "ok": true
+      },
+      {
+        "teste": "Nova senha autentica",
+        "ok": true
+      }
+    ]
+  },
+  "interface": {
+    "ambiente": "Chromium 1440x900, HTML/CSS/JS reais incorporados, adaptador de armazenamento em memória, modo simulação",
+    "checks": [
+      "100 acessos de setor ativos e 10 fábricas",
+      "Senha incorreta rejeitada; senha inicial do setor aceita",
+      "Setor autenticado permanece fixo mesmo consultando outro setor",
+      "Apontamento de outro setor desabilitado",
+      "157 registros do setor autenticado; 61 registros exibidos no modal considerando limites e filtros existentes",
+      "Seletor de setor do modal fixado e desabilitado",
+      "Gerencial autentica e consulta 2618 movimentos globais",
+      "Sem erros JavaScript capturados"
+    ],
+    "inspecao_visual": "login e modal no desktop"
+  },
+  "estaticos": [
+    "node --check para todos os arquivos JavaScript de primeiro nível",
+    "ast.parse para servidor.py"
+  ],
+  "limitacoes": [
+    "Navegação direta file:// e localhost bloqueada por política do navegador do ambiente; interface verificada por incorporação dos arquivos reais, API verificada via HTTP separadamente.",
+    "Não realizada homologação Windows nem produção.",
+    "Senhas de demonstração não são seguras para produção; armazenamento local é apenas simulação.",
+    "Limite de quota real do navegador não revalidado nesta versão."
+  ]
+}

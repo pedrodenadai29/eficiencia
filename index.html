@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <meta name="description" content="Dashboard gerencial de eficiência, capacidade e gestão de efetivo Facchini." />
+  <meta name="application-version" content="E102" />
+  <title>Gestão de Eficiência</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon-f-corporativo.ico?v=E096" />
+  <link rel="stylesheet" href="sistema.css?v=E102" />
+</head>
+<body class="e013-auth-pending">
+  <div id="splashScreen" class="splash-screen" role="status" aria-live="polite" aria-label="Carregando Gestão de Eficiência">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-beam splash-beam--one" aria-hidden="true"></div>
+    <div class="splash-beam splash-beam--two" aria-hidden="true"></div>
+    <div class="splash-scan" aria-hidden="true"></div>
+
+    <div class="splash-content">
+      <div class="splash-visual" aria-hidden="true">
+        <div class="splash-visual__frame">
+          <svg viewBox="0 0 220 130" role="img">
+            <defs>
+              <linearGradient id="splashChartGradient" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#d71920" stop-opacity="0.18"></stop>
+                <stop offset="100%" stop-color="#d71920" stop-opacity="0.9"></stop>
+              </linearGradient>
+              <linearGradient id="splashLineGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2563eb"></stop>
+                <stop offset="100%" stop-color="#d71920"></stop>
+              </linearGradient>
+            </defs>
+            <path class="splash-visual__baseline" d="M18 109H204"></path>
+            <rect class="splash-visual__bar bar-1" x="30" y="72" width="18" height="37" rx="4"></rect>
+            <rect class="splash-visual__bar bar-2" x="61" y="53" width="18" height="56" rx="4"></rect>
+            <rect class="splash-visual__bar bar-3" x="92" y="64" width="18" height="45" rx="4"></rect>
+            <rect class="splash-visual__bar bar-4" x="123" y="37" width="18" height="72" rx="4"></rect>
+            <rect class="splash-visual__bar bar-5" x="154" y="45" width="18" height="64" rx="4"></rect>
+            <rect class="splash-visual__bar bar-6" x="185" y="25" width="18" height="84" rx="4"></rect>
+            <path class="splash-visual__line" d="M30 73 L70 59 L101 66 L132 43 L163 48 L194 28"></path>
+          </svg>
+          <div class="splash-visual__scanline"></div>
+        </div>
+      </div>
+
+      <div class="splash-brand">
+        <span class="splash-kicker">FACCHINI · PERFORMANCE INDUSTRIAL</span>
+        <h1>GESTÃO DE EFICIÊNCIA</h1>
+        <p>Eficiência, capacidade e decisões do chão de fábrica em uma visão executiva.</p>
+      </div>
+
+      <div class="splash-loader" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <div id="e013LoginScreen" class="e013-login-screen" role="dialog" aria-modal="true" aria-labelledby="e013LoginTitle" aria-describedby="e013LoginSubtitle">
+    <div class="e013-login-visual" aria-hidden="true"><span class="e013-login-visual__filaments"></span><div class="e013-login-visual__text"><span>FACCHINI · ENGENHARIA DE PROCESSOS</span><strong>Eficiência em cada decisão.</strong><p>Gestão da capacidade, produção e evolução diária.</p></div></div>
+    <section class="e013-login-panel e017-login-panel">
+      <div class="e017-login-top">
+        <div class="e013-login-mark" aria-hidden="true">F</div>
+        <div class="e017-login-brand"><strong>FACCHINI</strong><span data-simulation-label="GESTÃO DE EFICIÊNCIA">GESTÃO DE EFICIÊNCIA</span></div>
+        <span class="e017-login-lock" title="Acesso por perfil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      </div>
+      <span class="e013-login-eyebrow">ACESSO AO SISTEMA</span>
+      <h1 id="e013LoginTitle">Bem-vindo de volta</h1>
+      <p id="e013LoginSubtitle" data-simulation-label="Ambiente de simulação. Todos os dados iniciais são fictícios.">Entre com a conta vinculada ao seu perfil.</p>
+      
+      <form id="e013LoginForm" novalidate><label for="e102LoginProfile">Perfil de acesso</label><select id="e102LoginProfile" required><option value="">Selecione o perfil</option><option value="factory">Fábrica</option><option value="admin">Gerencial</option><option value="processes">Engenharia de Processos</option></select>
+      <label id="e102LoginUserLabel" for="e013LoginUser" hidden>Usuário</label><input id="e013LoginUser" type="text" autocomplete="username" placeholder="Seu usuário de acesso" spellcheck="false" autocapitalize="off" hidden disabled />
+      <label id="e102LoginFactoryLabel" for="e102LoginFactory" hidden>Fábrica</label><select id="e102LoginFactory" hidden disabled><option value="">Selecione a fábrica</option></select>
+      <label id="e102LoginSectorLabel" for="e102LoginSector" hidden>Setor</label><select id="e102LoginSector" hidden disabled><option value="">Selecione o setor</option></select>
+      <label for="e013LoginPassword">Senha</label><div class="e013-password-box"><input id="e013LoginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required /><button id="e013TogglePassword" type="button" title="Mostrar ou ocultar senha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <p id="e013LoginError" class="e013-login-error" role="alert" hidden>Credenciais inválidas.</p><p id="e017CapsLockWarning" class="e017-caps-warning" role="status" hidden>A tecla Caps Lock está ativada.</p><button id="e013LoginSubmit" type="submit" class="e013-login-submit">Entrar no sistema <span aria-hidden="true">→</span></button></form>
+      
+    </section>
+  </div>
+
+  <div class="e012-ambient" aria-hidden="true"><span class="e012-ambient__current"></span><span class="e012-ambient__light"></span></div>
+
+  <div id="app" class="app-shell app-shell--loading">
+    <header class="executive-header">
+      <div class="brand-lockup" aria-label="Facchini - Gestão de Eficiência">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div class="brand-copy">
+          <strong>FACCHINI</strong>
+          <span data-simulation-label="GESTÃO DE EFICIÊNCIA">GESTÃO DE EFICIÊNCIA</span>
+        </div>
+      </div>
+
+      <nav class="view-switcher" aria-label="Alternar visão do sistema">
+        <button id="managementViewButton" class="view-button is-active" type="button" data-view="management" aria-pressed="true">
+          <span class="view-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          Gerencial
+        </button>
+        <button id="operationalViewButton" class="view-button" type="button" data-view="operational" aria-pressed="false">
+          <span class="view-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M3 13 9 9v4l6-4v4l6-4"/><path d="M7 17h2m4 0h2m4 0h1"/></svg></span>
+          Operacional
+        </button>
+        <button id="processesViewButton" class="view-button view-button--processes" type="button" data-view="processes" aria-pressed="false" hidden>
+          <span class="view-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6l8-3 8 3v14M4 10h16M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span>
+          Cadastros
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <div id="systemHealthBadge" hidden aria-hidden="true" class="system-health system-health--ok" role="status" aria-live="polite" title="Estado do monitoramento de dados e integrações.">
+          <span id="systemHealthDot" class="live-dot" aria-hidden="true"></span>
+          <span class="system-health__copy">
+            <strong id="systemHealthText">Monitoramento ativo</strong>
+            <small id="systemHealthDetail" class="visually-hidden">TEEP/HCM/AGF</small>
+          </span>
+        </div>
+
+        <div class="header-actions" aria-label="Controles de visualização">
+          <button id="chatbotToggleButton" class="header-action-button header-action-button--chat" type="button" title="Pesquisar dados e cálculos deste sistema" aria-label="Abrir assistente de consulta" aria-expanded="false" aria-controls="chatbotDrawer">
+            <span class="header-action-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4m-3 0h6M2 12v4m20-4v4M9 16h.01M15 16h.01"/><path d="M9 19h6"/></svg></span>
+            <span>Chatbot</span>
+          </button>
+          <button id="e010OpenImport" class="header-action-button e010-import-action" type="button" aria-label="Abrir central de importação" title="Importar dados de produção e cadastros">
+            <span class="header-action-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4h16v-4"/></svg></span><span>Importar arquivo</span>
+          </button>
+          <button id="themeToggleButton" class="header-action-button" type="button" title="Alternar modo claro/escuro" aria-label="Ativar modo escuro">
+            <span id="themeToggleIcon" class="header-action-button__icon" aria-hidden="true"><svg class="icon-state--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 13.1A9 9 0 0 1 10.9 3.3 9 9 0 1 0 20.7 13.1Z"/></svg><svg class="icon-state--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+            <span>Tema</span>
+          </button>
+          <button id="fullscreenToggleButton" class="header-action-button" type="button" title="Ativar ou sair da tela cheia" aria-label="Ativar tela cheia">
+            <span id="fullscreenToggleIcon" class="header-action-button__icon" aria-hidden="true"><svg class="icon-state--maximize" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><svg class="icon-state--minimize" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m13-5v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3m13 5v-3a2 2 0 0 1 2-2h3"/></svg></span>
+            <span>Tela cheia</span>
+          </button>
+          <button id="e013Logout" class="header-action-button e013-logout" type="button" aria-label="Encerrar sessão" title="Sair da sessão"><span class="header-action-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><span>Sair</span></button>
+        </div>
+        <div class="executive-clock" aria-live="polite" aria-label="Data e hora atuais">
+          <strong id="currentTime">--:--:--</strong>
+          <span id="currentDate">--/--/----</span>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="managementView" class="view-panel is-active" aria-label="Gerencial">
+        <div class="management-hero">
+          <div class="hero-copy e012-decision-hero">
+            <span class="e012-hero-flow" aria-hidden="true"></span>
+            <span class="section-kicker">CENTRO DE DECISÃO GERENCIAL</span>
+            <h1>Decisão gerencial por produto e setor.</h1>
+            <p>Priorize metas, eficiência e necessidades de efetivo na fábrica selecionada.</p>
+          </div>
+
+          <div class="global-filter-card">
+            <label for="managementFactorySelect">
+              <span>Seleção de Fábrica</span>
+              <select id="managementFactorySelect" aria-label="Selecionar fábrica para o dashboard gerencial"></select>
+            </label>
+            <div class="e010-period-fields" aria-label="Período de referência do dashboard">
+              <label for="managementMonthInput"><span>Mês</span><input id="managementMonthInput" type="month" aria-label="Selecionar mês para análise gerencial" title="Clique no campo ou dê dois cliques para escolher o mês"></label>
+              <label for="managementDaySelect"><span>Dia</span><select id="managementDaySelect" aria-label="Selecionar dia para análise gerencial"></select></label>
+            </div>
+            <div class="e012-filter-bottom">
+              <div class="filter-context"><span>Período selecionado</span><strong id="managementPeriodLabel">--</strong></div>
+              <button id="e012ClearPeriod" class="e012-filter-reset" type="button" title="Limpar mês e dia e voltar à data atual" aria-label="Limpar filtros de mês e dia e usar a data atual">Hoje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 6.7M3 4v7h7"/><path d="M12 7v5l3 2"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="executive-kpis" aria-label="Indicadores executivos">
+          <article id="averageEfficiencyCard" class="executive-kpi">
+            <div class="executive-kpi__top">
+              <span class="executive-kpi__pictogram executive-kpi__pictogram--eff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7 14l3-3 2.5 2 4.5-5"/><path d="M16 8h1v4"/></svg></span>
+              <span>Eficiência média</span>
+              <span id="averageEfficiencyBadge" class="status-pill status-pill--neutral">--</span>
+            </div>
+            <strong id="averageEfficiencyValue">--%</strong>
+            <p id="averageEfficiencyHint">Comparação com a eficiência teórica de 85%.</p>
+          </article>
+
+          <article id="monthlyProductionCard" class="executive-kpi">
+            <div class="executive-kpi__top">
+              <span class="executive-kpi__pictogram executive-kpi__pictogram--prod" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 12 5-4v4l5-4v4l5-4v4M7 17h2m4 0h2m4 0h.1"/></svg></span>
+              <span>Produção diária</span>
+
+            </div>
+            <strong id="monthlyProductionValue">--</strong>
+            <p id="monthlyProductionHint">Unidades planejadas para o dia selecionado.</p>
+          </article>
+
+          <article id="absenteeismCard" class="executive-kpi">
+            <div class="executive-kpi__top">
+              <span class="executive-kpi__pictogram executive-kpi__pictogram--abs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/><path d="M7 4l2 2"/></svg></span>
+              <span>Absenteísmo</span>
+              <span id="absenteeismBadge" class="status-pill status-pill--neutral">--</span>
+            </div>
+            <strong id="absenteeismValue">--%</strong>
+            <p id="absenteeismHint">Taxa consolidada do quadro registrado.</p>
+          </article>
+
+          <article id="attentionLinesCard" class="executive-kpi">
+            <div class="executive-kpi__top">
+              <span class="executive-kpi__pictogram executive-kpi__pictogram--attention" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span>
+              <span>Setores em atenção</span>
+
+            </div>
+            <strong id="attentionLinesValue">--</strong>
+            <p id="attentionLinesHint">Linhas abaixo do ponto de equilíbrio.</p>
+          </article>
+
+          <article id="workforceBalanceCard" class="executive-kpi">
+            <div class="executive-kpi__top">
+              <span class="executive-kpi__pictogram executive-kpi__pictogram--balance" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M20 17H3l4 4"/><path d="m20 7-4 4M3 17l4-4"/></svg></span>
+              <span>Balanço de efetivo</span>
+
+            </div>
+            <strong id="workforceBalanceValue">--</strong>
+            <p id="workforceBalanceHint">Potencial de solicitação ou cessão entre setores.</p>
+          </article>
+        </section>
+
+        <section class="insight-layout">
+          <article class="alert-center" aria-labelledby="alertCenterTitle">
+            <div class="section-heading section-heading--compact">
+              <div class="e064-section-heading">
+                <span class="e064-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l3-7 4 12 3-6h4"/><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg></span>
+                <div><span class="section-kicker">MONITORAMENTO EXECUTIVO</span><h2 id="alertCenterTitle">Alertas e recomendações</h2><p class="e080-section-subtitle">Acompanhe desvios e oportunidades de atuação na fábrica selecionada.</p></div>
+              </div>
+              <span id="alertCounter" class="alert-counter">0 alertas</span>
+            </div>
+            <div id="alertList" class="alert-list" aria-live="polite"></div>
+          </article>
+
+          <article class="decision-card decision-card--compact" aria-labelledby="managerReadingTitle">
+            <div class="e064-section-heading e064-section-heading--reading"><span class="e064-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h3M8 16l2 2 4-4"/></svg></span><div><span class="section-kicker">LEITURA GERENCIAL</span><h2 id="managerReadingTitle">Prioridade para a gestão</h2><p class="e080-section-subtitle">Consolide as prioridades de capacidade e efetivo para orientar decisões.</p></div></div>
+            <div id="e073ManagerReadingEmpty" class="e073-empty-state e073-empty-state--reading" role="status" hidden><span class="e073-empty-icon" aria-hidden="true">▤</span><strong>Sem informações para análise gerencial</strong><p>Cadastre fábricas, setores e roteiros para visualizar recomendações e prioridades da gestão.</p></div>
+            <p id="managerReadingLead">Consolidando os recursos e as necessidades da fábrica selecionada.</p>
+            <div class="manager-reading-grid" role="group" aria-label="Resumo das decisões de capacidade">
+              <div><span>Realocações possíveis</span><strong id="managerAvailableTransfers">—</strong><small>colaboradores na mesma fábrica</small></div>
+              <div><span>Setores que exigem contingência</span><strong id="managerOvertimeLines">—</strong><small>com horas extras a avaliar</small></div>
+              <div><span>Revisões estruturais</span><strong id="managerStructuralLines">—</strong><small>exigem estudo da demanda</small></div>
+            </div>
+            <p id="managerReadingAction" class="manager-reading-action">Verificando a prioridade das ações.</p>
+          </article>
+        </section>
+
+        <section class="data-grid-card" id="e012AnalyticTable" aria-labelledby="productionGridTitle">
+          <div class="section-heading">
+            <div class="e064-section-heading e064-section-heading--analytic"><span class="e064-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 17V9M12 17V5M17 17v-6"/><path d="M5 5l3-2 4 2 5-2 2 2"/></svg></span><div><span class="section-kicker">ACOMPANHAMENTO DE CAPACIDADE · ANÁLISE POR PRODUTO</span><h2 id="productionGridTitle">Painel analítico por tipo de produto</h2><p>Eficiência, produção e efetivo por produto e setor.</p></div></div>
+            <div class="production-toolbar">
+              <div class="grid-legend" aria-label="Legenda de status">
+                <span><i class="legend-dot legend-dot--green"></i> Adequado</span>
+                <span><i class="legend-dot legend-dot--yellow"></i> Atenção</span>
+                <span><i class="legend-dot legend-dot--red"></i> Crítico</span>
+                <span><i class="legend-dot legend-dot--blue"></i> Superávit</span>
+              </div>
+              <div class="production-actions">
+                <button id="e010GridDetails" class="drilldown-inline e010-grid-details e046-report-action e046-report-action--details" title="Abrir detalhamento dos indicadores, metas, produção e necessidades de efetivo por produto e setor." data-tooltip="Abre a análise detalhada por produto e setor, com indicadores e recomendações." type="button" aria-haspopup="dialog" aria-controls="indicatorDrilldown">Ver detalhamento</button>
+                <div class="decision-tooltip-wrap">
+                  <button type="button" class="decision-tooltip-trigger e046-report-action e046-report-action--criteria" data-decision-help aria-expanded="false" aria-controls="decisionHelpDialog" title="Consultar critérios de empréstimo, hora extra e contratação"><span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></span> Critério de decisão</button>
+
+                </div>
+                <div class="report-actions" aria-label="Exportar relatório da fábrica selecionada">
+                  <button id="exportExcelButton" class="report-button e046-report-action e046-report-action--excel" type="button" title="Baixar relatório Excel (.xlsx)"><span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12m5-12v12M3 15h18"/></svg></span> Excel</button>
+                  <button id="exportPdfButton" class="report-button report-button--primary e046-report-action e046-report-action--pdf" type="button" title="Baixar relatório PDF (.pdf)"><span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v6h6M8 14h8m-8 4h6"/></svg></span> PDF</button>
+                </div>
+                <button id="e059FullscreenToggle" class="e059-fullscreen-toggle" type="button" aria-label="Expandir painel analítico em tela cheia" aria-pressed="false" title="Expandir painel analítico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><span>Tela cheia</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll-shell">
+            <button id="tableScrollLeft" class="table-scroll-nav table-scroll-nav--left" type="button" aria-label="Rolar tabela para a esquerda" title="Rolar para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+            <div id="productionTableScroll" class="table-scroll" tabindex="0" aria-label="Painel analítico de produção por produto e setor">
+              <table class="production-table">
+              <colgroup>
+                <col data-column="product">
+                <col data-column="capacity">
+                <col data-column="goal">
+                <col data-column="days">
+                <col data-column="produced">
+                <col data-column="achievement">
+                <col data-column="registered">
+                <col data-column="present">
+                <col data-column="absenteeism">
+                <col data-column="adjustment">
+                <col data-column="recommended">
+                <col data-column="overtime">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th id="analytic-col-product" data-column="product" class="product-column sticky-column" scope="col"><span class="column-title"><span>Produto e</span><span>Setor</span></span></th>
+                  <th id="analytic-col-capacity" data-column="capacity" scope="col" data-tooltip="Índice calculado da capacidade do quadro em relação à carga da meta diária. Não equivale à eficiência operacional medida na produção." title="Índice modelado: 85% × (presentes / necessidade exata).">
+                    <span class="column-title"><span>Índice de</span><span>Capacidade</span></span>
+                  </th>
+                  <th id="analytic-col-goal" data-column="goal" scope="col" data-tooltip="Meta diária em quantidade. Campo editável utilizado no cálculo de capacidade." title="Meta diária - input manual inteiro.">
+                    <span class="column-title"><span>Meta do</span><span>Dia</span></span>
+                  </th>
+                  <th id="analytic-col-days" data-column="days" scope="col" data-tooltip="Dias úteis de segunda a sexta no mês atual. Pode ser ajustado manualmente para incluir fins de semana produtivos." title="Dias disponíveis: segunda a sexta por padrão, com ajuste manual. Feriados locais exigem calendário oficial do centro.">
+                    <span class="column-title"><span>Dias Disponíveis</span><span>Mês</span></span>
+                  </th>
+                  <th id="analytic-col-produced" data-column="produced" scope="col" data-tooltip="Produção acumulada do mês até a data atual." title="Produção acumulada no mês vigente.">
+                    <span class="column-title"><span>Produção</span><span>Mês</span></span>
+                  </th>
+                  <th id="analytic-col-achievement" data-column="achievement" scope="col" data-tooltip="Produção acumulada do mês dividida pela meta mensal projetada (meta diária × dias disponíveis). Não representa cumprimento do ritmo até a data atual.">
+                    <span class="column-title"><span>Meta Mensal</span><span>Atendida (%)</span></span>
+                  </th>
+                  <th id="analytic-col-registered" data-column="registered" scope="col" data-tooltip="Quadro total registrado para o setor, usado como base da taxa de absenteísmo." title="Colaboradores registrados no quadro.">
+                    <span class="column-title"><span>Colaboradores</span><span>Registrados</span></span>
+                  </th>
+                  <th id="analytic-col-present" data-column="present" scope="col" data-tooltip="Quantidade informada de colaboradores presentes no setor. Empréstimos aprovados são considerados separadamente no cálculo de capacidade." title="Colaboradores presentes no setor antes dos empréstimos.">
+                    <span class="column-title"><span>Colaboradores</span><span>Presentes</span></span>
+                  </th>
+                  <th id="analytic-col-absenteeism" data-column="absenteeism" scope="col" data-tooltip="((Registrados - Presentes) / Registrados) × 100. Acima de 5% é sinalizado como crítico." title="Taxa de absenteísmo automática.">
+                    <span class="column-title"><span>Absenteísmo</span></span>
+                  </th>
+                  <th id="analytic-col-adjustment" data-column="adjustment" scope="col" data-tooltip="Recomendação de solicitar colaboradores quando houver déficit ou ceder colaboradores quando houver superávit." title="Balanceamento recomendado de colaboradores.">
+                    <span class="column-title"><span>Ajuste de</span><span>Efetivo</span></span>
+                  </th>
+                  <th id="analytic-col-recommended" data-column="recommended" scope="col" data-tooltip="Quadro final recomendado após o ajuste de capacidade para operar próximo ao ponto de equilíbrio de 85%." title="Quantidade final recomendada de colaboradores no setor.">
+                    <span class="column-title"><span>Quadro após</span><span>ajuste estimado</span></span>
+                  </th>
+                  <th id="analytic-col-overtime" data-column="overtime" scope="col" data-tooltip="Contingência calculada quando o setor está deficitário: tempo adicional necessário por colaborador presente caso não haja empréstimo." title="Hora extra necessária como alternativa ao empréstimo.">
+                    <span class="column-title"><span>Hora</span><span>Extra</span></span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="productionTableBody"></tbody>
+              </table>
+            </div>
+            <button id="tableScrollRight" class="table-scroll-nav table-scroll-nav--right" type="button" aria-label="Rolar tabela para a direita" title="Rolar para a direita"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+
+          <div class="management-decision-strip" role="status" aria-live="polite">
+            <span class="management-decision-strip__label">Prioridade de capacidade</span>
+            <strong id="managementDecisionSummary">Avaliando remanejamento e contingência...</strong>
+            <span id="lastCalculationLabel" class="management-decision-strip__timestamp">Último recálculo: --:--:--</span>
+          </div>
+        </section>
+
+
+
+
+
+
+
+
+
+        <section class="forecast-card" aria-labelledby="forecastChartTitle">
+          <div class="section-heading forecast-card__heading">
+            <div class="e064-section-heading e064-section-heading--forecast"><span class="e064-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l5-5 4 3 6-8"/><path d="M15 6h5v5" stroke-dasharray="2 2"/><circle cx="10" cy="11" r="1"/></svg></span><div><span class="section-kicker">MOTOR ANALÍTICO PREDITIVO</span><h2 id="forecastChartTitle">Desempenho e projeção de eficiência</h2><p class="e040-forecast-description">Evolução analítica e tendência do período selecionado.</p></div></div>
+            <div class="forecast-toolbar">
+              <label class="e044-month-control" for="forecastMonthSelect">
+                <span class="e044-month-control__title">Mês analisado</span>
+                <span class="e044-month-control__field">
+                  <select id="forecastMonthSelect" aria-label="Selecionar mês e ano para análise diária de eficiência"></select>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+                </span>
+              </label>
+              <div class="forecast-badges" aria-label="Resumo da análise">
+                <span id="forecastNextDayBadge" class="forecast-badge forecast-badge--next">PRÓXIMO DIA: —</span>
+                <span id="forecastWeeklyBadge" class="forecast-badge forecast-badge--neutral">MÉDIA RECENTE: —</span>
+                <span id="forecastTrendBadge" class="forecast-badge forecast-badge--neutral">TENDÊNCIA --</span>
+                <span id="forecastConfidenceBadge" class="forecast-badge">CONFIANÇA --</span>
+              </div>
+              
+            </div>
+          </div>
+
+          <div class="forecast-layout">
+            <div class="forecast-chart-wrap">
+              <canvas id="efficiencyForecastChart" aria-label="Gráfico diário de eficiência do mês selecionado, média móvel semanal e projeção" role="img"></canvas>
+              <div id="forecastPointPulse" class="forecast-point-pulse" aria-hidden="true"></div>
+              <div id="forecastChartFallback" class="forecast-chart-fallback" hidden>O componente gráfico não foi carregado. Os indicadores permanecem disponíveis.</div>
+            </div>
+            <aside class="forecast-insight" aria-live="polite">
+              <span class="section-kicker">INFERÊNCIA EXECUTIVA</span>
+              <strong id="forecastInsightTitle">Calculando tendência...</strong>
+              <p id="forecastInsightText">A leitura considera a variabilidade diária e a tendência semanal do período selecionado.</p>
+              <div class="forecast-action">
+                <span>Ação sugerida</span>
+                <strong id="forecastActionText">--</strong>
+              </div>
+              <button id="forecastMethodButton" class="forecast-method-button e012-forecast-help" type="button" title="Como a projeção é calculada?" aria-label="Como a projeção é calculada?" aria-haspopup="dialog" aria-controls="forecastMethodDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v7M12 17h.01"/></svg></button>
+            </aside>
+          </div>
+        </section>
+        <section id="e059Heatmap" class="e059-heatmap" aria-labelledby="e059HeatmapTitle">
+            <header class="e059-heatmap__heading">
+              <div class="e059-heatmap__heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="10" y="3" width="5" height="6" rx="1"/><rect x="16" y="3" width="5" height="6" rx="1"/><rect x="3" y="10" width="6" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="10" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg></div>
+              <div class="e059-heatmap__heading-copy">
+                <span class="section-kicker">INTELIGÊNCIA DE EFETIVO · HISTÓRICO DESCRITIVO</span>
+                <div class="e059-heatmap__title-row">
+                  <h3 id="e059HeatmapTitle">Mapa de calor de movimentações</h3>
+                  <button id="e059HeatHelpButton" type="button" class="forecast-method-button e059-heatmap__help-button" title="Como interpretar o mapa de calor" aria-label="Como interpretar o mapa de calor" aria-haspopup="dialog" aria-controls="e059HeatHelpDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v7M12 17h.01"/></svg></button>
+                </div>
+                <p>Identifique padrões de cessão e recebimento de colaboradores por setor, fábrica e período.</p>
+              </div>
+              <small id="e067SourceStatus" class="e067-source-status" aria-live="polite" hidden></small>
+              
+            </header>
+            <div class="e059-heatmap__toolbar e063-heatmap-toolbar e064-heatmap-toolbar" aria-label="Filtros e métricas do mapa de calor">
+              <section class="e064-unified-filter-card" aria-labelledby="e064UnifiedFiltersTitle">
+                <div class="e064-filter-card__heading e064-unified-filter-card__heading">
+                  <span class="e064-filter-card__symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/></svg></span>
+                  <div class="e064-filter-card__heading-copy">
+                    <h4 id="e064UnifiedFiltersTitle">Filtros e parâmetros do mapa de calor</h4>
+                    <span id="e064FilterStatus" class="e064-filter-status">Seguindo período global</span>
+                  </div>
+                  <button id="e064ClearFilters" class="e064-clear-filters" type="button" title="Limpar ajustes locais de mês, ano e dia e voltar aos filtros gerais" aria-label="Limpar filtros locais de período e restaurar período do painel gerencial" disabled>Limpar filtros</button>
+                </div>
+                <div class="e064-unified-filter-grid">
+                  <label for="e064Year">Ano<select id="e064Year" aria-label="Ano para análise pontual do mapa de calor"></select></label>
+                  <label for="e064Month">Mês<select id="e064Month" aria-label="Mês para análise pontual do mapa de calor"></select></label>
+                  <label for="e064Day">Dia<select id="e064Day" aria-label="Dia para análise pontual do mapa de calor"></select></label>
+                  <label class="e064-measure-control" for="e059Unit"><span>Unidade de análise</span><select id="e059Unit"><option value="people">Colaboradores (pessoas)</option><option value="events">Movimentações (eventos)</option></select></label>
+                  <div class="e064-flow-control"><span>Fluxo analisado</span><div class="e059-heatmap__segment" role="group" aria-label="Sentido do fluxo"><button id="e059LoanOut" type="button" aria-pressed="true" data-flow="out">Cedidos</button><button id="e059LoanIn" type="button" aria-pressed="false" data-flow="in">Recebidos</button></div></div>
+                </div>
+              </section>
+            </div>
+            <div id="e059Kpis" class="e059-heatmap__kpis" aria-label="Indicadores do período" aria-live="polite"></div>
+            <div class="e059-heatmap__content">
+              <div class="e059-heatmap__matrix-panel">
+                <div class="e059-heatmap__matrix-head"><div><h4 id="e059MatrixTitle">Cedidos por setor e dia</h4><p id="e059MatrixSubtitle">Selecione uma fábrica e período para analisar as movimentações.</p></div><span id="e060MatrixHint" class="e059-heatmap__matrix-note" hidden aria-hidden="true"></span></div>
+                <div class="e059-heatmap__scroll" id="e059MatrixScroll" tabindex="0" aria-label="Matriz de calor com rolagem interna"><div id="e059Matrix" class="e059-heatmap__matrix"></div></div>
+                <div id="e059Legend" class="e059-heatmap__legend" aria-label="Legenda de intensidade"></div>
+              </div>
+              <aside class="e059-heatmap__side" aria-label="Destaques do mapa de calor">
+                <div class="e059-heatmap__insight-header"><span class="section-kicker">LEITURA DOS FLUXOS</span><h4>Destaques do período</h4><p>Maior volume não implica, isoladamente, criticidade operacional.</p></div>
+                <div id="e059Ranking" class="e059-heatmap__ranking"></div>
+              </aside>
+            </div>
+          </section>
+      </section>
+
+      <section id="operationalView" class="view-panel" aria-label="Operacional do Chão de Fábrica" hidden>
+        <div class="operational-hero">
+          <div class="e036-operational-heading">
+            <span class="section-kicker">ACOMPANHAMENTO DO CHÃO DE FÁBRICA</span>
+            <h1>Visão operacional por fábrica e produto</h1>
+            <p>Indicadores essenciais para acompanhar o turno.</p>
+          </div>
+
+          <div class="e039-operational-controls">
+          <div class="operational-filter-panel">
+            <div class="operational-filters">
+              <label>
+                <span>Fábrica / Unidade</span>
+                <select id="operationalFactorySelect" aria-label="Selecionar fábrica operacional"></select>
+              </label>
+              <label>
+                <span>Linha / Produto</span>
+                <select id="operationalLineSelect" aria-label="Selecionar linha operacional"></select>
+                <small id="operationalProductCompleteName" class="operational-full-product-name" aria-live="polite"></small>
+              </label>
+              <label>
+                <span>Turno</span>
+                <select id="operationalShiftModeSelect" aria-label="Selecionar turno operacional">
+                  <option value="day">Diurno · horário padrão</option>
+                  <option value="day_custom">Diurno · horário ajustável</option>
+                  <option value="custom">Noturno - horário ajustável</option>
+                </select>
+              </label>
+            </div>
+            <div id="customShiftFields" class="custom-shift-fields" role="group" aria-label="Configurar horário do turno selecionado" hidden>
+              <label><span>Início</span><input id="customShiftStart" type="time" aria-label="Início do turno noturno ou especial" /></label>
+              <label><span>Fim</span><input id="customShiftEnd" type="time" aria-label="Fim do turno noturno ou especial" /></label>
+              <button id="customShiftDone" class="custom-shift-done" type="button">Aplicar horários</button>
+</div>
+        <section id="e036LoanNotice" class="e036-loan-notice" role="status" aria-live="polite" hidden aria-hidden="true"></section>
+</div>
+            <div class="operational-quick-actions" aria-label="Consultas rápidas do turno">
+            <button id="openOperationalDetailsButton" class="operational-details-button" type="button" aria-haspopup="dialog" aria-controls="operationalDetails" title="Consultar estabilidade e indicadores adicionais do turno"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z"/><path d="M12 8v4l3 2M7 19l1-2"/></svg> Detalhes do turno</button>
+            <button id="e029OpenTransfer" class="operational-details-button e029-transfer-open" type="button" aria-haspopup="dialog" aria-controls="e029TransferDialog" title="Consultar setores receptores e possíveis setores doadores">Empréstimos entre setores <span id="e029TransferQuickCount" class="e029-transfer-quick-count" hidden></span></button>
+            </div>
+          </div>
+
+        </div>
+
+
+        <section class="operational-strip" aria-label="Identificação da linha e alertas">
+          <div class="operational-strip__summary">
+            <div class="operational-strip__line">
+              <span class="section-kicker">Linha monitorada</span>
+              <strong id="operationalLineContext">--</strong>
+            </div>
+            <div class="shift-progress">
+              <div class="shift-progress__top">
+                <span>Turno</span>
+                <strong id="operationalShiftLabel">07:00 — 16:48</strong>
+                <span id="operationalShiftProgressText">0%</span>
+              </div>
+              <div class="progress-track"><div id="operationalShiftProgressBar" class="progress-fill"></div></div>
+            </div>
+          </div>
+        <div id="operationalPriorityNotice" class="operation-priority operation-priority--neutral" role="status" aria-live="polite">
+          <span class="operation-priority__dot" aria-hidden="true"></span>
+          <div><strong id="operationalPriorityLabel">Acompanhamento do turno</strong><p id="operationalPriorityText">Preparando os indicadores do produto selecionado.</p></div>
+        </div>
+        </section>
+
+        <section class="operational-grid">
+          <article id="operationalEfficiencyCard" class="metric-card operational-card operational-card--efficiency">
+            <div class="metric-card__heading">
+              <div><span class="section-kicker">Eficiência do turno</span><h2>Real <small class="operational-target-tag">Eficiência teórica: 85%</small></h2></div>
+              <span id="operationalEfficiencyBadge" class="status-pill status-pill--neutral">SEM DADOS</span>
+            </div>
+            <div class="operational-card__main">
+              <div class="metric-card__split">
+                <strong id="operationalEfficiencyValue" class="metric-number">--<span>%</span></strong>
+                <div class="metric-delta"><span>Diferença para eficiência teórica</span><strong id="operationalEfficiencyDelta">--</strong></div>
+              </div>
+              <p id="operationalEfficiencyHint">Calculando capacidade atual...</p>
+              <div class="mini-progress"><div id="operationalEfficiencyBar" class="mini-progress__fill"></div></div>
+            </div>
+            <div class="operational-card__microstrip" aria-label="Contexto da eficiência real">
+              <div><span>Necessário</span><strong id="operationalEfficiencyRequiredEmployees">--</strong></div>
+              <div><span>Presentes</span><strong id="operationalEfficiencyPresentEmployees">--</strong></div>
+            </div>
+            
+          </article>
+
+          <article id="operationalProductionCard" class="metric-card operational-card operational-card--production">
+            <div class="metric-card__heading">
+              <div><span class="section-kicker">Produção</span><h2>Meta do Dia</h2></div>
+              <div class="e026-production-heading-actions">
+                <span id="operationalPaceBadge" class="status-pill status-pill--neutral">SEM DADOS</span>
+                <button id="e027OpenDayHistory" class="e027-production-history-button" type="button" aria-haspopup="dialog" aria-controls="e027HistoryDialog" title="Ver apontamentos registrados hoje">Histórico do dia</button>
+              </div>
+            </div>
+            <div class="operational-card__main">
+              <div class="production-pair">
+                <div class="e027-produced-group"><span>Produzido no turno</span><div class="e027-produced-inline"><button id="e027RemoveProduction" class="e027-produced-action e027-produced-action--remove" type="button" title="Retirar unidades do apontamento" aria-haspopup="dialog" aria-controls="e026ProductionDialog" aria-label="Retirar unidades produzidas"><svg class="e028-produced-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg></button><strong id="operationalProducedUnits">--</strong><button id="e027AddProduction" class="e027-produced-action e027-produced-action--add" type="button" title="Adicionar unidades ao apontamento" aria-haspopup="dialog" aria-controls="e026ProductionDialog" aria-label="Adicionar unidades produzidas"><svg class="e028-produced-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+                <div class="production-pair__divider"></div>
+                <div><span>Meta</span><strong id="operationalGoal">--</strong></div>
+              </div>
+              <p id="operationalProductionHint">A produção informada é comparada com o ritmo necessário para cumprir a meta do turno.</p>
+              <div class="mini-progress" id="e027ProductionProgressTrack" role="progressbar" aria-label="Percentual de alcance da meta de produção" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="operationalProductionBar" class="mini-progress__fill mini-progress__fill--red e027-target--red"></div></div>
+            </div>
+            <div class="operational-card__microstrip" aria-label="Ritmo de produção do turno">
+              <div><span>Esperado agora</span><strong id="operationalExpectedUnits">--</strong></div>
+              <div><span>Diferença em relação ao plano</span><strong id="operationalPaceDeltaValue">--</strong></div>
+            </div>
+            
+          </article>
+
+          <article id="operationalActionPanel" class="operational-action operational-card" aria-live="polite">
+            <div class="operational-action__heading">
+              <div id="operationalActionIcon" class="operational-action__icon" aria-hidden="true">—</div>
+              <div class="operational-action__copy">
+                <span class="section-kicker">Ação recomendada</span>
+                <h2 id="operationalActionTitle">AGUARDANDO DADOS</h2>
+              </div>
+              <div class="decision-tooltip-wrap decision-tooltip-wrap--operational">
+                <button type="button" class="decision-tooltip-trigger" data-decision-help aria-expanded="false" aria-controls="decisionHelpDialog" title="Como o sistema prioriza pessoas, hora extra e contratação"><span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></span> Critério de decisão</button>
+
+              </div>
+            </div>
+            <div class="operational-action__value" aria-label="Quantidade recomendada de pessoas">
+              <strong id="operationalActionNumber">—</strong>
+              <span id="operationalActionUnit">pessoas</span>
+            </div>
+            <p id="operationalActionDescription">Cadastre os dados de referência para avaliar o efetivo.</p>
+          </article>
+
+          <article id="operationalStaffingCard" class="metric-card metric-card--wide operational-card">
+
+            <div class="workforce-board e010-workforce-board">
+            <div class="staffing-meta">
+            <div class="metric-card__heading">
+              <div><span class="section-kicker">Gestão de efetivo</span><h2>Capacidade do quadro</h2></div>
+              <span id="operationalStaffingBadge" class="status-pill status-pill--neutral">--</span>
+            </div>
+            <div class="staffing-comparison">
+              <div><span>Necessário</span><strong id="operationalNeededEmployees">--</strong><small>pessoas para a meta</small></div>
+              <div><span>Presentes</span><strong id="operationalPresentEmployees">--</strong><small>em operação</small></div>
+              <div><span>Registrados</span><strong id="operationalRegisteredEmployees">--</strong><small>no quadro do setor</small></div>
+              <div><span>Absenteísmo</span><strong id="operationalAbsenteeism">--%</strong><small id="operationalAbsenteeismDetail">--</small></div>
+            </div>
+            </div>
+            <div class="workforce-visual e010-pixel-scene" id="workforceVisual" aria-label="Representação proporcional da equipe necessária e presente" role="img">
+              <div class="workforce-visual__heading"><span>Equipe em atividade</span><div id="e017PixelSummaryOverlay" class="e017-pixel-overlay" aria-live="off"><span id="e017PixelVacancies">Quadro sendo analisado</span></div><strong id="workforceVisualCount">--</strong></div>
+              <div class="e017-pixel-stage">
+                <canvas id="pixelFactoryCanvas" class="pixel-factory-canvas" width="840" height="116" aria-hidden="true"></canvas>
+              </div>
+              <div id="workforcePeople" class="workforce-people" hidden aria-hidden="true"></div>
+              <div id="pixelFactorySummary" class="pixel-factory-caption" aria-live="polite">Aguardando dados da equipe</div>
+              <div id="workforceLegend" class="workforce-legend" aria-live="polite"></div>
+            </div>
+            </div>
+          </article>
+
+          <dialog id="operationalDetails" class="operational-details-dialog e011-turn-dialog e046-unified-modal" aria-labelledby="operationalStatisticsTitle">
+            <div class="operational-details-dialog__head"><span>DESEMPENHO DA LINHA · ESTABILIDADE E EVOLUÇÃO</span><button id="closeOperationalDetailsButton" class="operational-details-dialog__close" type="button" aria-label="Fechar detalhes do turno">×</button></div>
+            <div id="sectorStabilityPanel" class="e011-turn-stability">
+              <article class="operational-statistics-card operational-card" aria-labelledby="operationalStatisticsTitle">
+                <div class="operational-statistics-card__heading"><div><span class="section-kicker">LEITURA DO TURNO</span><h2 id="operationalStatisticsTitle">Estabilidade da eficiência</h2></div><span id="operationalStabilityBadge" class="status-pill status-pill--neutral">ANALISANDO</span></div>
+                <div class="operational-telemetry-chart"><canvas id="operationalTelemetryChart" role="img" aria-label="Amostras observadas durante o turno e eficiência teórica de 85%"></canvas></div>
+                <p id="operationalTelemetryNotice" class="telemetry-context" role="status">Aguardando medições suficientes para avaliar a estabilidade do turno.</p>
+                <div class="operational-statistics-summary"><div><span>Média do turno</span><strong id="operationalAverageEfficiency">--%</strong></div><div><span>Amplitude</span><strong id="operationalEfficiencyRange">—</strong></div><div><span>Tendência</span><strong id="operationalEfficiencyTrend">--</strong></div></div>
+              </article>
+            </div>
+            <section id="sectorHistoryPanel" class="sector-history-panel e011-automatic-history" aria-label="Evolução diária da eficiência medida">
+              <div class="sector-history-panel__heading"><div><span class="section-kicker">EVOLUÇÃO DA LINHA</span><h3 id="sectorHistoryTitle">Eficiência registrada ao fechamento dos dias</h3><p id="sectorHistoryContext">As medições diárias aparecerão à medida que forem consolidadas.</p></div><label class="sector-history-month">Mês analisado<input id="sectorHistoryMonth" type="month" aria-label="Filtrar mês da evolução diária"/></label></div>
+              <div class="sector-history-highlights"><div><span>Dias registrados</span><strong id="sectorHistoryCount">0</strong></div><div><span>Média medida</span><strong id="sectorHistoryAverage">—</strong></div><div><span>Último registro</span><strong id="sectorHistoryLast">—</strong></div><div><span>Dias abaixo de 85%</span><strong id="sectorHistoryBelow">0</strong></div></div>
+              <div class="sector-history-chart" id="sectorHistoryChartWrap" role="img" aria-label="Evolução diária da eficiência medida comparada à eficiência teórica"><svg id="sectorHistorySvg" viewBox="0 0 740 255" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><p id="sectorHistoryEmpty" class="sector-history-empty" hidden>Aguardando medições diárias consolidadas para esta linha.</p></div>
+            </section>
+          </dialog>
+        </section>
+        <dialog id="e029TransferDialog" class="e086-loan-dialog" aria-labelledby="e029TransferTitle">
+          <header class="e086-loan-header"><div class="e086-loan-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4"/></svg></div><div class="e086-loan-title"><span id="e029TransferCounter">EQUILÍBRIO ENTRE SETORES</span><h2 id="e029TransferTitle">Possíveis empréstimos entre setores</h2></div><button id="e029CloseTransfer" class="e086-loan-close" type="button" aria-label="Fechar empréstimos">×</button></header>
+          <div id="e029TransferBody" class="e086-loan-body">Avaliando disponibilidade.</div>
+          <footer class="e086-loan-footer"><span id="e030SyncStatus" aria-live="polite" hidden></span><button type="button" id="e030TransferDone" class="e086-loan-button e086-loan-button--primary">Concluir</button></footer>
+        </dialog>
+      </section>
+
+      <!-- E028 | Gestão de dados mestres, exclusiva do perfil Engenharia de Processos. -->
+      <section id="processesView" class="view-panel e028-master-view" aria-labelledby="e028MasterTitle" hidden>
+        <div class="e057-master-overview">
+        <header class="e028-master-hero"><div class="e029-master-hero-copy">
+          <span class="section-kicker">GESTÃO CORPORATIVA · DADOS MESTRES</span>
+          <h1 id="e028MasterTitle">Uma base consistente para cada decisão.</h1>
+          <p>Pessoas, estrutura industrial e tempos de fabricação conectados ao planejamento.</p>
+        </div></header>
+        <div class="e028-master-kpis" aria-label="Resumo dos cadastros">
+          <div><span>Fábricas</span><strong id="e029FactoryCount">0</strong><small>Unidades produtivas e suas credenciais operacionais cadastradas.</small></div>
+          <div><span>Setores</span><strong id="e029SectorCount">0</strong><small>Linhas e áreas produtivas vinculadas às plantas disponíveis.</small></div>
+          <div><span>Colaboradores ativos</span><strong id="e028StaffCount">0</strong><small>Quadro elegível para operação, presença e empréstimos entre setores.</small></div>
+          <div><span>Tempos de roteiros</span><strong id="e028RoutingsCount">0</strong><small>Base de minutos-homem por produto usada no cálculo de capacidade.</small></div>
+          <div><span>Cargos</span><strong id="e030RolesCount">0</strong><small>Funções de apoio e produção para compor perfis e habilidades.</small></div>
+        </div>
+        </div>
+        <div class="e057-master-gateway" aria-label="Áreas de gestão de Cadastros">
+          <div class="e057-gateway-heading">
+            <div><span class="e057-eyebrow">GESTÃO DE DADOS MESTRES</span><h2>Escolha uma área para gerenciar</h2><p class="e058-gateway-description">Três frentes de cadastro conectadas ao planejamento e à operação industrial.</p></div>
+            <span class="e057-gateway-count"><span class="e058-gateway-count-dot" aria-hidden="true"></span>03 áreas de gestão</span>
+          </div>
+          <div class="e028-master-tabs" role="tablist" aria-label="Dados mestres">
+            <button id="e028RoutingTab" class="e058-area-card" type="button" role="tab" aria-selected="false" aria-controls="e028RoutingPanel" data-master-tab="routing">
+              <span class="e058-card-head"><span class="e031-tab-icon" data-icon="routing" aria-hidden="true"></span><span class="e058-card-index">01 <small>/ 03</small></span></span>
+              <span class="e057-tab-copy"><strong>Tempos de roteiros</strong><small>Padronize a fabricação por produto e setor.</small></span>
+              <span class="e058-card-features"><span>Tempos de mão de obra por unidade</span><span>Metas e equipes de referência</span><span>Importação e manutenção de roteiros</span></span>
+              <span class="e058-card-footer"><span>Acessar roteiros</span><span class="e057-tab-arrow" aria-hidden="true">↗</span></span>
+            </button>
+            <button id="e028StaffTab" class="e058-area-card" type="button" role="tab" aria-selected="false" aria-controls="e028StaffPanel" data-master-tab="staff">
+              <span class="e058-card-head"><span class="e031-tab-icon" data-icon="people" aria-hidden="true"></span><span class="e058-card-index">02 <small>/ 03</small></span></span>
+              <span class="e057-tab-copy"><strong>Colaboradores</strong><small>Organize o quadro por fábrica e setor.</small></span>
+              <span class="e058-card-features"><span>Funções, turnos e habilidades</span><span>Presença e elegibilidade para apoio</span><span>Consulta por fábrica e setor</span></span>
+              <span class="e058-card-footer"><span>Acessar colaboradores</span><span class="e057-tab-arrow" aria-hidden="true">↗</span></span>
+            </button>
+            <button id="e031AccessTab" class="e058-area-card" type="button" role="tab" aria-selected="false" aria-controls="e031AccessPanel" data-master-tab="access">
+              <span class="e058-card-head"><span class="e031-tab-icon" data-icon="access" aria-hidden="true"></span><span class="e058-card-index">03 <small>/ 03</small></span></span>
+              <span class="e057-tab-copy"><strong>Perfil de acesso</strong><small>Controle contas e permissões por perfil.</small></span>
+              <span class="e058-card-features"><span>Contas e perfis de usuários</span><span>Vínculo operacional a fábrica e setor</span><span>Manutenção de permissões</span></span>
+              <span class="e058-card-footer"><span>Acessar permissões</span><span class="e057-tab-arrow" aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+          <div id="e056MasterWelcome" class="e056-master-welcome e058-landing-guidance" role="status">
+            <span class="e056-master-welcome-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="m7 7 4 9m6-9-4 9M7 6h10"/></svg>
+            </span>
+            <div class="e058-guidance-copy"><strong>Informações conectadas à produção</strong><p>Roteiros orientam a capacidade, pessoas sustentam a disponibilidade e perfis delimitam os acessos.</p></div>
+            <span class="e058-guidance-label">BASE DE PLANEJAMENTO <span aria-hidden="true">↗</span></span>
+          </div>
+        </div>
+        <section id="e028RoutingPanel" class="e028-master-section" role="tabpanel" aria-labelledby="e028RoutingTab" hidden>
+          <div class="e028-section-intro"><div><span class="section-kicker">PADRÃO DE FABRICAÇÃO</span><h2>Tempos por produto</h2><p>Tempo de mão de obra em minutos-homem por unidade, aplicado aos cálculos de capacidade.</p></div><div class="e038-routing-actions"><button id="e038NewRouting" class="e030-button e030-button--primary" type="button" aria-haspopup="dialog" aria-controls="e038RoutingDialog">Adicionar tempo</button></div></div>
+          <div class="e028-master-filters e050-routing-filters"><label>Fábrica<select id="e028RoutingFactory"></select></label><div class="e050-routing-query"><label>Buscar produto<input id="e028RoutingSearch" type="search" placeholder="Nome, código ou setor" /></label><button type="button" class="e030-button e050-clear-filters" id="e050RoutingClearFilters" aria-label="Limpar filtros de tempos por produto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Limpar filtros</button></div></div>
+          <div class="e028-table-shell"><table class="e028-master-table"><thead><tr><th>Produto</th><th>Setor</th><th>Fábrica</th><th>Meta diária</th><th>Equipe</th><th class="e054-nowrap">Tempo (min-h/un.)</th><th class="e054-actions-heading">Ações</th></tr></thead><tbody id="e028RoutingRows"></tbody></table></div>
+          <p class="e028-master-footnote" id="e028RoutingFeedback" role="status"></p>
+        </section>
+        <section id="e028StaffPanel" class="e028-master-section" role="tabpanel" aria-labelledby="e028StaffTab" hidden>
+          <div class="e028-section-intro"><div><span class="section-kicker">QUADRO E COMPETÊNCIAS</span><h2>Pessoas e habilidades</h2><p>A função e as habilidades definem a elegibilidade para empréstimos.</p></div><div class="e044-staff-actions"><button type="button" id="e044AddStaff" class="e030-button e030-button--primary" aria-controls="e045StaffDrawer" aria-haspopup="dialog">Adicionar colaborador</button></div></div>
+<p id="e028StaffFeedback" class="e028-master-footnote" role="status"></p>
+          <div class="e028-master-filters e028-staff-filters"><label>Fábrica<select id="e028StaffFilterFactory"></select></label><label>Setor<select id="e029StaffFilterSector"></select></label><label>Buscar colaborador<input id="e028StaffSearch" type="search" placeholder="Nome, matrícula ou cargo" /></label><button type="button" class="e030-button e046-clear-filters" id="e046StaffClearFilters" aria-label="Limpar filtros de colaboradores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Limpar filtros</button></div>
+          <details id="e029StaffOverview" class="e031-organization e029-staff-overview"><summary><span class="e031-org-icon e056-map-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><path d="M2.8 18v-2.2a5.2 5.2 0 0 1 10.4 0V18M13 18v-2.2a5.2 5.2 0 0 1 8.2-4.2V18"/></svg></span><strong>Mapa de colaboradores por fábrica e setor</strong><span id="e029StaffOverviewCount"></span><svg class="e031-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary><div class="e031-organization-content"><div id="e029StaffSummary" class="e029-sector-summary e045-staff-tree" role="region" aria-label="Colaboradores organizados por fábrica e setor"></div></div></details>
+          <details id="e054StaffList" class="e031-organization e054-staff-list"><summary><span class="e031-org-icon e057-list-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="7" r="1.8"/><circle cx="6.2" cy="15.7" r="1.8"/><path d="M11 7h10M11 15.7h10"/></svg></span><strong>Lista de colaboradores</strong><span id="e054StaffListCount" class="e054-staff-list-count" aria-live="polite"></span><svg class="e031-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary><div class="e031-organization-content"><div class="e028-table-shell"><table class="e028-master-table"><thead><tr><th>Colaborador</th><th>Fábrica / setor</th><th>Cargo</th><th>Turno</th><th>Habilidades</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="e028StaffRows"></tbody></table></div></div></details>
+          <details id="e031Organization" class="e031-organization"><summary><span class="e031-org-icon e057-structure-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 3V7l6 4V4h6v17H3Z"/><path d="M7 16h2m3 0h2m3 0h2"/></svg></span><strong>Fábricas, setores e cargos</strong><svg class="e031-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary>
+        <section id="e030StructurePanel" class="e031-organization-content">
+          <div class="e031-organization-heading e075-structure-heading"><div><strong>Estrutura organizacional</strong><p>Cadastre fábricas, setores e cargos em uma mesma grade.</p></div><button id="e047OpenStructure" type="button" class="e030-button e030-button--primary" aria-haspopup="dialog" aria-controls="e047StructureDrawer">Adicionar fábrica</button></div>
+          <div class="e047-structure-filters e075-structure-filters" aria-label="Filtros dinâmicos da estrutura organizacional">
+            <label>Visualizar<select id="e047StructureKindView" aria-label="Escolher tipo de cadastro"><option value="factories">Fábricas</option><option value="sectors">Setores</option><option value="roles">Cargos</option></select></label>
+            <label>Filtrar por<select id="e047StructureFilterField" aria-label="Selecionar campo para filtrar"></select></label>
+            <label id="e047StructureSearchLabel">Buscar<input id="e047StructureSearch" type="search" placeholder="Digite para localizar" /></label>
+            <button type="button" class="e030-button e046-clear-filters" id="e047StructureClearFilters" aria-label="Limpar filtros da estrutura organizacional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Limpar filtros</button>
+          </div>
+          <p id="e030StructureFeedback" class="e028-master-footnote" role="status" aria-live="polite"></p><div class="e028-table-shell"><table class="e028-master-table"><thead><tr><th>Código</th><th>Nome</th><th>Vínculo / habilidade</th><th>Ações</th></tr></thead><tbody id="e030StructureRows"></tbody></table></div>
+        </section>
+          </details>
+        </section>
+
+
+        <section id="e031AccessPanel" class="e028-master-section" role="tabpanel" aria-labelledby="e031AccessTab" hidden>
+          <div class="e028-section-intro e044-access-intro"><div><span class="section-kicker">PERMISSÕES DO SISTEMA</span><h2>Perfil de acesso</h2><p>Crie e edite usuários. Gerencial e Processos consultam todas as fábricas e setores; Operacional permanece vinculado à fábrica e à linha autorizadas.</p></div></div>
+          <div class="e031-role-cards"><article><span class="e031-tab-icon" data-icon="access" aria-hidden="true"></span><strong>Engenharia de Processos</strong><p>Gerencial · Operacional · Cadastros · Todas as fábricas e setores</p></article><article><span class="e031-tab-icon" data-icon="management" aria-hidden="true"></span><strong>Gerencial</strong><p>Gerencial · Operacional · Todas as fábricas e setores</p></article><article><span class="e031-tab-icon" data-icon="factory" aria-hidden="true"></span><strong>Operacional</strong><p>Fábrica e setor vinculados ao acesso</p></article></div>
+          <div class="e046-access-toolbar"><div><strong>Usuários e permissões</strong><p>Selecione Editar em uma conta ou crie um novo acesso pelo painel lateral.</p></div><button type="button" id="e046AccessAdd" class="e030-button e030-button--primary" aria-haspopup="dialog" aria-controls="e046AccessDrawer">Adicionar usuário</button></div>
+          <div class="e028-table-shell"><table class="e028-master-table"><thead><tr><th>Fábrica / Setor</th><th>Usuário</th><th>Área</th><th>Acesso</th><th>Ações</th></tr></thead><tbody id="e031AccessRows"></tbody></table></div>
+        </section>
+      </section>
+    </main>
+
+  <dialog id="e047StructureDrawer" class="e047-side-drawer" aria-labelledby="e047StructureDrawerTitle">
+    <header class="e045-drawer-head e047-structure-head"><div><span class="section-kicker">CADASTROS · ESTRUTURA INDUSTRIAL</span><h2 id="e047StructureDrawerTitle">Adicionar fábrica</h2></div><button id="e047StructureClose" type="button" class="e026-dialog-close" aria-label="Fechar cadastro de fábrica">×</button></header>
+    <div class="e047-structure-body"><form id="e030StructureForm" class="e030-structure-form e047-structure-form"><input type="hidden" id="e047StructureEditing" value="" /><label class="e047-structure-kind-hidden" hidden>Tipo de cadastro<select id="e030StructureKind"><option value="factories">Fábricas</option><option value="sectors">Setores</option><option value="roles">Cargos</option></select></label><label>Código<input id="e030StructureCode" required maxlength="40" /></label><label>Nome<input id="e030StructureName" required maxlength="120" /></label><label id="e030StructureLoginLabel" hidden>Usuário operacional<input id="e030StructureLogin" maxlength="30" placeholder="fabrica1" /></label><label id="e030StructureFactoryLabel">Fábrica<select id="e030StructureFactory"></select></label><label id="e030StructureSkillLabel">Habilidade exigida<select id="e030StructureSkill"><option value="geral">Atividades gerais</option><option value="pintura">Pintura</option><option value="solda">Solda</option><option value="montagem">Montagem</option></select></label><footer class="e047-structure-footer"><button id="e047StructureCancel" type="button" class="e030-button">Cancelar</button><button id="e046StructureCreate" type="submit" class="e030-button e030-button--primary">Salvar fábrica</button></footer></form><p id="e047StructureDrawerFeedback" role="status" class="e028-master-footnote"></p></div>
+  </dialog>
+  <dialog id="e045StaffDrawer" class="e045-side-drawer" aria-labelledby="e045StaffDrawerTitle">
+    <header class="e045-drawer-head"><div><span class="section-kicker">CADASTROS · QUADRO E COMPETÊNCIAS</span><h2 id="e045StaffDrawerTitle">Cadastrar colaborador</h2></div><button id="e045StaffClose" type="button" class="e026-dialog-close" aria-label="Fechar cadastro de colaborador">×</button></header>
+    <div class="e045-drawer-body"><form id="e028StaffForm" class="e028-staff-form" autocomplete="off">
+            <div class="e028-staff-form__title" hidden><strong id="e028StaffFormTitle">Cadastrar colaborador</strong></div><input type="hidden" id="e028StaffEditingId" />
+            <label>Matrícula<input id="e028StaffCode" required maxlength="40" placeholder="000123" /></label><label>Nome completo<input id="e028StaffName" required maxlength="120" /></label>
+            <label>Fábrica<select id="e028StaffFactory" required></select></label><label>Setor / linha<select id="e028StaffLine" required></select></label><label>Cargo<select id="e030StaffRole"></select></label>
+            <label>Turno<select id="e028StaffShift"><option value="day">Diurno</option><option value="night">Noturno</option></select></label>
+            <label>Situação<select id="e028StaffStatus"><option value="active">Ativo</option><option value="inactive">Inativo</option></select></label>
+            <label>Presença confirmada hoje<select id="e030StaffPresence"><option value="">Não informada</option><option value="yes">Presente</option><option value="no">Ausente</option></select></label>
+            <label>Qualificação<select id="e029StaffQualification"><option value="unspecified">Não informada</option><option value="training">Em treinamento</option><option value="qualified">Habilitado</option><option value="multi">Multifuncional</option><option value="reference">Referência técnica</option></select></label>
+            <fieldset class="e030-skills"><legend>Habilidades verificadas</legend><label><input type="checkbox" name="skill" value="geral" /> Atividades gerais</label><label><input type="checkbox" name="skill" value="pintura" /> Pintura</label><label><input type="checkbox" name="skill" value="solda" /> Solda</label><label><input type="checkbox" name="skill" value="montagem" /> Montagem</label><p>Marque somente atividades para as quais há habilitação. Multifuncional não libera todas as funções.</p></fieldset>
+            <div class="e028-staff-form__actions"><button id="e028StaffReset" type="button" class="e030-button">Limpar</button><button type="submit" class="e030-button e030-button--primary">Salvar colaborador</button></div>
+          </form></div>
+  </dialog>
+  <dialog id="e046AccessDrawer" class="e046-side-drawer" aria-labelledby="e046AccessDrawerTitle">
+    <header class="e045-drawer-head"><div><span class="section-kicker">CADASTROS · PERMISSÕES</span><h2 id="e046AccessDrawerTitle">Adicionar usuário</h2></div><button id="e046AccessDrawerClose" type="button" class="e026-dialog-close" aria-label="Fechar cadastro de usuário">×</button></header>
+    <div class="e046-access-drawer-body">          <div class="e044-access-mode" id="e044AccessMode" aria-hidden="true" hidden><span class="e044-access-mode__dot" aria-hidden="true"></span><strong>Novo cadastro</strong><span>Informe um usuário inédito e uma senha para adicionar. Use Editar na lista para atualizar alguém existente.</span></div>
+          <form id="e031AccessForm" class="e031-access-form" autocomplete="off">
+            <input id="e039AccessEditing" type="hidden" />
+            <label class="e044-access-user">Usuário<input id="e031AccessUser" autocomplete="off" pattern="[a-z0-9_.-]{3,40}" placeholder="Ex.: supervisor1" required /><small id="e044AccessUserHelp">Nome único de acesso, com 3 a 40 caracteres.</small></label>
+            <label>Área<select id="e039AccessRole"><option value="processes">Processos</option><option value="factory">Fábrica / setor</option><option value="admin">Gerencial</option></select></label>
+            <div id="e044AccessScope" class="e044-access-global-scope"><strong>Acesso global</strong><span>Todas as fábricas e setores, sem necessidade de vínculo fixo. A fábrica exibida será selecionada no filtro da aba Operacional.</span></div>
+            <label id="e044AccessFactoryField">Fábrica vinculada<select id="e031AccessFactory"></select></label>
+            <label id="e044AccessSectorField">Setor vinculado<select id="e039AccessSector"></select></label>
+            <label>Senha<input id="e039AccessPassword" type="password" autocomplete="new-password" maxlength="256" placeholder="Nova senha" /><small id="e044AccessPasswordHelp">Mínimo de 6 caracteres para um novo usuário.</small></label>
+            <label class="e031-access-toggle"><input id="e031AccessEnabled" type="checkbox" checked /><span>Acesso liberado</span></label>
+            <div class="e039-access-actions"><button type="submit" class="e030-button e030-button--primary">Salvar usuário</button></div>
+          </form>
+          <p id="e031AccessFeedback" class="e028-master-footnote" role="status" aria-live="polite"></p>
+</div>
+  </dialog>
+  <dialog id="e050DeleteDialog" class="e050-delete-dialog" aria-labelledby="e050DeleteTitle" aria-describedby="e050DeleteDescription">
+    <div class="e050-delete-head"><span class="e050-delete-symbol" aria-hidden="true">!</span><div><span class="section-kicker">CADASTROS | EXCLUSAO CONTROLADA</span><h2 id="e050DeleteTitle">Confirmar exclusão</h2></div><button id="e050DeleteClose" class="e026-dialog-close" type="button" aria-label="Fechar confirmação">&times;</button></div>
+    <div class="e050-delete-content"><p id="e050DeleteDescription"></p><p class="e050-delete-advice">A operação será bloqueada se houver dados produtivos ou vínculos que precisam ser preservados.</p><p id="e050DeleteError" class="e050-delete-error" role="alert" hidden></p></div>
+    <footer class="e050-delete-footer"><button id="e050DeleteCancel" class="e030-button" type="button">Cancelar</button><button id="e050DeleteConfirm" class="e030-button e050-button-danger" type="button">Excluir cadastro</button></footer>
+  </dialog>
+  <dialog id="e038RoutingDialog" class="e031-import-dialog e038-routing-dialog" aria-labelledby="e038RoutingTitle">
+    <form id="e038RoutingForm" class="e038-routing-form" autocomplete="off">
+      <header class="e038-dialog-top"><div><span class="section-kicker">GESTÃO CORPORATIVA · DADOS MESTRES</span><h2 id="e038RoutingTitle">Adicionar tempo de roteiro</h2></div><button type="button" id="e038RoutingClose" class="e026-dialog-close" aria-label="Fechar cadastro de tempo">×</button></header>
+      <input type="hidden" id="e057RoutingEditId" value="" />
+      <div id="e057RoutingModeHint" class="e057-routing-mode-hint" hidden></div>
+      <div class="e038-routing-grid">
+        <label>Fábrica<select id="e038RoutingFactory" required></select></label>
+        <label>Código do produto<input id="e038RoutingProduct" type="text" maxlength="70" required placeholder="Código do material" spellcheck="false" /></label>
+        <label class="e038-routing-full">Descrição do produto<input id="e038RoutingName" type="text" maxlength="140" required placeholder="Nome do produto" /></label>
+        <label>Setor / linha<select id="e038RoutingSector" required></select></label>
+        <label>Tempo (min-h/un.)<input id="e038RoutingMinutes" type="number" min="0.01" max="100000" step="0.01" required placeholder="Ex.: 25,50" /></label>
+        <div class="e057-routing-group-heading e038-routing-full"><strong>Planejamento e equipe</strong><small>Dados utilizados nos indicadores operacionais. A equipe presente não pode superar a cadastrada.</small></div>
+        <label>Meta diária <span class="e057-label-hint">unidades/dia</span><input id="e057RoutingGoal" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" /></label>
+        <label>Equipe presente <span class="e057-label-hint">pessoas</span><input id="e057RoutingPresent" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" /></label>
+        <label class="e057-routing-full-field">Equipe cadastrada <span class="e057-label-hint">pessoas</span><input id="e057RoutingRegistered" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" /></label>
+      </div>
+      <p id="e038RoutingFeedback" class="e028-master-footnote" role="status" aria-live="polite"></p>
+      <footer class="e038-routing-footer"><button type="button" id="e038RoutingCancel" class="e030-button">Cancelar</button><button id="e038RoutingSubmit" type="submit" class="e030-button e030-button--primary">Salvar tempo</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="e046FactoryDeleteDialog" class="e046-confirm-dialog e046-unified-modal" aria-labelledby="e046FactoryDeleteTitle" aria-describedby="e046FactoryDeleteDescription">
+    <header class="e046-dialog-head"><div><span class="section-kicker">ESTRUTURA INDUSTRIAL · EXCLUSÃO</span><h2 id="e046FactoryDeleteTitle">Excluir fábrica</h2></div><button type="button" id="e046FactoryDeleteClose" class="e026-dialog-close" aria-label="Fechar confirmação de exclusão">×</button></header>
+    <div class="e046-confirm-body"><p id="e046FactoryDeleteDescription">Confira os vínculos antes de excluir esta unidade.</p><div id="e046FactoryDeleteImpact" class="e046-factory-impact" aria-live="polite"></div>
+      <label class="e046-delete-verify">Digite o código da fábrica para confirmar<input id="e046FactoryDeleteType" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="e046FactoryDeleteDescription" /></label>
+      <p id="e046FactoryDeleteError" role="alert" hidden></p>
+    </div>
+    <footer class="e046-confirm-actions"><button type="button" id="e046FactoryDeleteCancel" class="e030-button">Cancelar</button><button type="button" id="e046FactoryDeleteConfirm" class="e030-button e046-danger-button" disabled>Excluir fábrica</button></footer>
+  </dialog>
+  <dialog id="e044AccessDeleteDialog" class="e044-delete-dialog e046-unified-modal" aria-labelledby="e044DeleteAccessTitle" aria-describedby="e044DeleteAccessDescription">
+    <div class="e044-delete-dialog__head"><span class="e044-delete-dialog__icon" aria-hidden="true">!</span><div><span class="section-kicker">PERFIL DE ACESSO · EXCLUSÃO</span><h2 id="e044DeleteAccessTitle">Excluir usuário?</h2></div><button id="e044DeleteAccessClose" class="e026-dialog-close" type="button" aria-label="Fechar confirmação de exclusão">×</button></div>
+    <div class="e044-delete-dialog__body"><p>Você está prestes a remover o acesso de <strong id="e044DeleteAccessName"></strong>.</p><p id="e044DeleteAccessDescription">Esta operação impede novas sessões deste usuário. Ela não apaga os registros de produção nem os cadastros de colaboradores.</p><p id="e044DeleteAccessError" role="alert" hidden></p></div>
+    <div class="e044-delete-dialog__actions"><button id="e044DeleteAccessCancel" class="e030-button" type="button">Cancelar</button><button id="e044DeleteAccessConfirm" class="e030-button e044-button-danger" type="button">Sim, excluir usuário</button></div>
+  </dialog>
+  <dialog id="e026ProductionDialog" class="e026-production-dialog e028-production-dialog e046-unified-modal" aria-labelledby="e026ProductionTitle" aria-describedby="e028ProductionDescription">
+    <form id="e026ProductionForm" class="e026-production-form e028-production-form">
+      <header class="e028-dialog-header">
+        <div class="e028-dialog-symbol" id="e028ActionSymbol" aria-hidden="true">+</div>
+        <div class="e028-dialog-heading"><span class="section-kicker">APONTAMENTO MANUAL · TURNO ATUAL</span><h2 id="e026ProductionTitle">Confirmar inclusão de produção</h2><p id="e028ProductionDescription">Verifique fábrica, produto e quantidade.</p></div>
+        <button type="button" id="e026ProductionClose" class="e026-dialog-close" aria-label="Fechar apontamento">×</button>
+      </header>
+      <div id="e026ProductionContext" class="e028-dialog-context" aria-label="Contexto do apontamento"></div>
+      <div class="e029-posting-summary" aria-label="Conferência do lançamento">
+        <div class="e029-posting-balance"><span>Produzido no turno</span><strong id="e026ProductionCurrent">0</strong><small>unidades já registradas</small></div>
+        <div class="e029-posting-flow" aria-hidden="true">→</div>
+        <div class="e029-posting-balance e029-posting-balance--result"><span>Saldo após o lançamento</span><strong id="e028ResultTotal">—</strong><small>unidades previstas</small></div>
+      </div>
+      <input type="hidden" id="e027ProductionMode" name="e026ProductionMode" value="add" />
+      <label class="e026-production-quantity e028-production-quantity e029-posting-quantity" for="e026ProductionQuantity"><span>Quantidade de unidades</span><input id="e026ProductionQuantity" name="quantity" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1" required /></label>
+      <p id="e027ProductionPreview" class="e027-production-preview e028-production-preview e029-posting-warning" aria-live="polite" hidden></p>
+      <p class="e026-production-error" id="e026ProductionError" role="alert" hidden></p>
+      <footer class="e026-production-actions e028-dialog-footer"><button id="e026ProductionCancel" type="button">Cancelar</button><button id="e026ProductionConfirm" type="submit">Confirmar inclusão</button></footer>
+    </form>
+  </dialog>
+  <dialog id="e027HistoryDialog" class="e026-production-dialog e027-history-dialog e028-history-dialog e046-unified-modal" aria-labelledby="e027HistoryTitle">
+    <div class="e026-production-form e028-history-layout">
+      <header class="e028-dialog-header"><div class="e028-dialog-symbol e028-dialog-symbol--history" aria-hidden="true">↺</div><div class="e028-dialog-heading"><span class="section-kicker">RASTREABILIDADE DO APONTAMENTO</span><h2 id="e027HistoryTitle">Histórico do dia</h2><p>Inclusões e retiradas do dia, com identificação do turno.</p></div><button id="e027HistoryClose" class="e026-dialog-close" type="button" aria-label="Fechar histórico">×</button></header>
+      <div id="e027HistoryContext" class="e028-dialog-context" aria-label="Contexto do histórico"></div>
+      <div class="e028-history-kpis"><div><span>Saldo do turno selecionado</span><div><strong id="e027HistoryTotal">0</strong><small>unidades</small></div></div><div><span>Movimentações hoje</span><strong id="e028HistoryCount">0</strong></div></div>
+      <div class="e028-history-list-head"><h3>Movimentações</h3></div>
+      <ol id="e027HistoryRows" class="e027-history-rows e028-history-rows" aria-label="Apontamentos do dia"></ol>
+            <footer class="e026-production-actions e028-dialog-footer"><button id="e027HistoryDismiss" type="button">Concluir</button></footer>
+    </div>
+  </dialog>
+  <dialog id="e010ImportDialog" class="e010-import-dialog e046-unified-modal" aria-labelledby="e010ImportTitle" tabindex="-1">
+    <div class="e010-import-header"><div><span class="section-kicker">ATUALIZAÇÃO DOS DADOS</span><h2 id="e010ImportTitle">Importar dados de produção</h2><p>Selecione o tipo de informação que deseja importar. Cada operação mantém seu modelo de planilha e regras de validação específicos.</p></div><div class="e075-import-header-actions"><button id="e010ImportClose" class="e010-import-close" type="button" aria-label="Fechar importação">×</button></div></div>
+    <section id="e075ImportChooser" class="e075-import-chooser" aria-label="Escolher tipo de importação">
+      <div class="e075-import-chooser-head"><strong>O que deseja importar?</strong><p>Selecione uma categoria para visualizar o modelo e validar os dados antes da gravação.</p></div>
+      <div class="e075-import-options">
+        <button type="button" class="e075-import-option" data-e075-import="production"><span class="e075-import-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20h18M5 17h14M6 17V9h12v8M8 9V5h8v4M3 12h3m12 0h3"/><path d="M9 13h2m2 0h2"/></svg></span><span><strong>Produção diária</strong><small>Sincronização completa · CSV ou Excel · pode remover registros ausentes</small></span><span class="e075-option-chevron" aria-hidden="true">›</span></button>
+        <button type="button" class="e075-import-option" data-e075-import="factories"><span class="e075-import-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21V9l6 3V7l6 4V4h6v17H3Z"/><path d="M7 16h2m3 0h2m3 0h2"/></svg></span><span><strong>Fábricas</strong><small>Cadastro e atualização das unidades industriais · CSV ou XLSX</small></span><span class="e075-option-chevron" aria-hidden="true">›</span></button>
+        <button type="button" class="e075-import-option" data-e075-import="sectors"><span class="e075-import-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v5M5 13h14M5 13v3M19 13v3M12 13v3"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg></span><span><strong>Setores</strong><small>Setores, vínculos e habilidades exigidas · CSV ou XLSX</small></span><span class="e075-option-chevron" aria-hidden="true">›</span></button>
+        <button type="button" class="e075-import-option" data-e075-import="roles"><span class="e075-import-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.5-2 2-3 3.5-3s3 1 3.5 3M15 9h3M15 13h3"/></svg></span><span><strong>Cargos</strong><small>Códigos e descrições de cargos · CSV ou XLSX</small></span><span class="e075-option-chevron" aria-hidden="true">›</span></button>
+        <button type="button" class="e075-import-option" data-e075-import="employees"><span class="e075-import-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-2.5a5.5 5.5 0 0 1 11 0V20"/><circle cx="17.5" cy="9" r="2.2"/><path d="M17.5 14a4 4 0 0 1 4 4v2"/></svg></span><span><strong>Colaboradores</strong><small>Matrícula, fábrica, setor, turno e qualificações · CSV ou XLSX</small></span><span class="e075-option-chevron" aria-hidden="true">›</span></button>
+        <button type="button" class="e075-import-option" data-e075-import="routings"><span class="e075-import-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6M12 5V2M18.7 5.5 20.5 4"/></svg></span><span><strong>Tempos de roteiro</strong><small>Tempo em minutos-homem por unidade e produto · CSV ou XLSX</small></span><span class="e075-option-chevron" aria-hidden="true">›</span></button>
+      </div>
+      <p id="e075ImportRoleNote" class="e075-import-access-note" role="status" hidden>Importação de cadastros disponível somente para o perfil Engenharia de Processos. Produção diária permanece acessível aos perfis gerenciais autorizados.</p>
+    </section>
+    <div id="e075ProductionImportView" class="e010-import-body e076-production-import-view" hidden>
+      <div class="e028-section-intro e076-production-intro"><div><span class="section-kicker">ENTRADA DE DADOS</span><h2>Importar produção diária</h2><p>Valide o arquivo completo antes da sincronização. Registros ausentes no CSV ou Excel serão removidos da base após confirmação.</p></div></div>
+      <div class="e030-import-controls e076-production-template"><div class="e030-import-controls__copy"><strong>Modelos de importação</strong><span>CSV (UTF-8) para integração ou Excel para preenchimento manual. Mesmas colunas e regras.</span></div><div class="e077-template-actions"><a class="e077-template-button e077-template-csv" href="MODELO_IMPORTACAO_DIARIA.csv" download="MODELO_IMPORTACAO_DIARIA.csv">Modelo CSV</a><a class="e077-template-button e077-template-excel" href="MODELO_IMPORTACAO_DIARIA.xlsx" download="MODELO_IMPORTACAO_DIARIA.xlsx">Modelo Excel</a></div></div>
+      <label class="e030-upload-zone e076-production-upload" for="e010ImportFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg><strong>Selecionar arquivo</strong><span>CSV (UTF-8) ou Excel (XLSX) · até 12 MB e 6.000 registros · <span id="e010ImportFilename">Nenhum arquivo selecionado</span></span><input id="e010ImportFile" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" /></label>
+      <details class="e010-import-guide e031-file-schema e076-production-schema"><summary>Consultar todas as 14 colunas e como preenchê-las</summary><div class="e010-import-guide__scroll"><table><thead><tr><th>Coluna</th><th>Exemplo</th><th>O que informar</th></tr></thead><tbody><tr><th scope="row"><code>DATA</code></th><td>2026-11-06</td><td>Data diária</td></tr>
+<tr><th scope="row"><code>FABRICA_CODIGO</code></th><td>P1</td><td>Código único</td></tr>
+<tr><th scope="row"><code>FABRICA_NOME</code></th><td>Planta 1</td><td>Nome</td></tr>
+<tr><th scope="row"><code>PRODUTO_CODIGO</code></th><td>0356202501</td><td>Código como texto</td></tr>
+<tr><th scope="row"><code>PRODUTO_NOME</code></th><td>Furgão Alumínio</td><td>Produto</td></tr>
+<tr><th scope="row"><code>SETOR</code></th><td>Linha de Montagem</td><td>Setor</td></tr>
+<tr><th scope="row"><code>META_DIARIA</code></th><td>10</td><td>Unidades</td></tr>
+<tr><th scope="row"><code>PRODUZIDO_DIA</code></th><td>7</td><td>Unidades acumuladas</td></tr>
+<tr><th scope="row"><code>TEMPO_PADRAO_MIN_HOMEM</code></th><td>278</td><td>Minutos-homem por unidade</td></tr>
+<tr><th scope="row"><code>PRESENTES</code></th><td>7</td><td>Pessoas</td></tr>
+<tr><th scope="row"><code>REGISTRADOS</code></th><td>8</td><td>Pessoas</td></tr>
+<tr><th scope="row"><code>MINUTOS_LIQUIDOS</code></th><td>468</td><td>Minutos</td></tr>
+<tr><th scope="row"><code>EFICIENCIA_MEDIDA_PCT</code></th><td>84,1</td><td>Opcional</td></tr>
+<tr><th scope="row"><code>FONTE</code></th><td>Planilha de apontamento</td><td>Opcional</td></tr></tbody></table></div><p>As 12 primeiras colunas são obrigatórias. EFICIENCIA_MEDIDA_PCT e FONTE são opcionais. Códigos permanecem como texto. A eficiência teórica, o absenteísmo e a necessidade de pessoas são calculados automaticamente.</p></details>
+      <div class="e076-production-review"><div id="e010ImportMessages" class="e010-import-messages" role="status" aria-live="polite" hidden></div><div id="e010ImportPreview" class="e010-import-preview" aria-label="Amostra dos registros do arquivo validado" hidden></div></div>
+      <footer id="e075ProductionImportFooter" class="e030-import-footer e076-production-footer" hidden><span id="e010ImportCount" aria-live="polite">Aguardando arquivo</span><button id="e010ImportCancel" type="button" class="e030-button e080-import-back">Voltar às opções</button><button id="e010ImportConfirm" type="button" class="e030-button e030-button--primary" disabled>Sincronizar base completa</button></footer>
+    </div>
+  <section id="e031MasterImportDialog" class="e075-master-import-view" hidden aria-labelledby="e031ImportTitle"><button type="button" id="e031ImportClose" class="e026-dialog-close" aria-label="Fechar importação">×</button>
+        <section id="e030ImportPanel" class="e028-master-section">
+          <div class="e028-section-intro"><div><span class="section-kicker">ENTRADA DE DADOS</span><h2 id="e031ImportTitle">Importar dados</h2><p>Valide os registros antes de atualizar a base. Cadastros ausentes no arquivo são preservados.</p></div></div>
+          <div class="e030-import-controls"><div class="e030-import-controls__copy"><strong>Modelos de importação</strong><span>CSV (UTF-8) para integração ou Excel para preenchimento manual. Mesmas colunas e regras.</span></div><label hidden>Conteúdo do arquivo<select id="e030ImportKind"><option value="factories">Fábricas</option><option value="sectors">Setores</option><option value="roles">Cargos</option><option value="employees">Colaboradores</option><option value="routings">Tempos de roteiro</option></select></label><div class="e077-template-actions"><a id="e077MasterCsvTemplate" class="e077-template-button e077-template-csv" href="modelos/MODELO_FABRICAS.csv" download>Modelo CSV</a><a id="e077MasterExcelTemplate" class="e077-template-button e077-template-excel" href="modelos/MODELO_FABRICAS.xlsx" download>Modelo Excel</a></div></div>
+          <label class="e030-upload-zone" for="e030MasterFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg><strong>Selecionar arquivo</strong><span>CSV (UTF-8) ou Excel (XLSX) · até 10 MB e 6.000 registros</span><input id="e030MasterFile" type="file" accept=".xlsx,.csv" /></label>
+          <details class="e031-file-schema e078-master-schema"><summary id="e078MasterSchemaSummary">Consultar as colunas e como preenchê-las</summary><div id="e030ImportSchema" class="e078-schema-guide" aria-label="Colunas do modelo e orientações de preenchimento"></div></details><p id="e030MasterImportFeedback" role="status" class="e028-master-footnote"></p><div id="e030ImportPreview" class="e030-preview" hidden></div>
+          <button id="e030MigrateLocalMaster" class="e030-button" type="button" hidden>Recuperar dados locais</button><p id="e030MigrationFeedback" class="e028-master-footnote" role="status" hidden></p>
+          <div class="e030-import-footer"><span id="e030ImportTotals">Nenhum arquivo validado</span><button id="e031ImportCancel" type="button" class="e030-button e080-import-back">Voltar às opções</button><button id="e030ConfirmMasterImport" type="button" class="e030-button e030-button--primary" disabled>Confirmar importação</button></div>
+        </section>
+  </section>
+  </dialog>
+
+  <dialog id="indicatorDrilldown" class="indicator-drilldown e046-unified-modal" aria-labelledby="indicatorDrilldownTitle" aria-describedby="indicatorDrilldownSubtitle">
+    <header class="indicator-drilldown__heading"><div><span class="section-kicker" id="indicatorDrilldownContext">DETALHAMENTO CONTEXTUAL</span><h2 id="indicatorDrilldownTitle">Detalhamento do indicador</h2><p id="indicatorDrilldownSubtitle"></p></div><button id="indicatorDrilldownClose" class="indicator-drilldown__close" type="button" aria-label="Fechar detalhamento">×</button></header>
+    <div id="indicatorDrilldownContent" class="indicator-drilldown__content" tabindex="0"></div>
+    <footer class="indicator-drilldown__foot"><button id="indicatorDrilldownDone" class="indicator-drilldown__done" type="button">Concluir</button></footer>
+  </dialog>
+
+  <div id="chatbotBackdrop" class="chatbot-backdrop" hidden></div>
+  <aside id="chatbotDrawer" class="chatbot-drawer" role="dialog" aria-modal="true" aria-labelledby="chatbotTitle" aria-hidden="true" hidden>
+    <header class="chatbot-header">
+      <div>
+        <h2 id="chatbotTitle">Assistente de Gestão</h2>
+      </div>
+      <div class="chatbot-header__actions">
+        <button id="chatbotHistoryClearButton" class="chatbot-header__clear" type="button" title="Limpar toda a conversa" aria-label="Limpar histórico da conversa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5"/></svg></button>
+        <button id="chatbotCloseButton" class="chatbot-close" type="button" aria-label="Fechar chatbot" title="Fechar assistente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </header>
+    <div id="chatbotMessages" class="chatbot-messages" role="log" aria-label="Conversa com o assistente" aria-live="polite" aria-relevant="additions"></div>
+    <div class="chatbot-options" role="group" aria-label="Consultas e simulações">
+    <details id="e031QuickQueries" class="chatbot-suggestions e031-chat-disclosure">
+      <summary><span class="chatbot-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5A8.5 8.5 0 0 1 10.5 3h2a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 9h9M7 13h6"/></svg></span><strong>Consultas rápidas</strong><svg class="e031-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary>
+      <div id="chatbotQuickQueryList" class="chatbot-suggestions__list"></div>
+    </details>
+    <details class="e026-scenario e031-chat-disclosure" id="e026ScenarioOptions"><summary><span class="chatbot-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/><circle cx="8" cy="7" r="2" fill="var(--surface-strong)"/><circle cx="16" cy="17" r="2" fill="var(--surface-strong)"/></svg></span><strong>Simular um cenário</strong><svg class="e031-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary>
+      <form id="e026ScenarioForm" class="e026-scenario-form">
+        <div class="e026-scenario-grid">
+          <label>Meta diária<input name="goal" type="number" min="0" step="1" placeholder="Ex.: 15" required /></label>
+          <label>Presentes<input name="present" type="number" min="0" step="1" placeholder="Ex.: 7" required /></label>
+          <label>Tempo padrão (min-h/un.)<input name="standard" type="number" min="0.01" step="any" placeholder="Ex.: 278" required /></label>
+          <label>Dias disponíveis<input name="days" type="number" min="0" max="31" step="1" placeholder="Ex.: 22" required /></label>
+        </div>
+        <button type="submit">Calcular capacidade e meta mensal</button>
+      </form>
+    </details>
+    </div>
+    <form id="chatbotForm" class="chatbot-form">
+      <label for="chatbotInput" class="visually-hidden">Pergunta ao assistente</label>
+      <div class="e026-chat-compose">
+        <div class="e081-chat-input-wrap"><input id="chatbotInput" type="text" maxlength="600" autocomplete="off" placeholder="Digite sua pergunta ou cenário..." aria-label="Digite sua pergunta" required /><span id="chatbotVoiceStatus" class="e081-voice-inline" role="status" aria-live="polite" hidden>Ouvindo...</span></div>
+        <div class="e026-chat-compose__actions">
+          <div class="chatbot-compose-tools" role="group" aria-label="Ferramentas de digitação">
+          <button id="chatbotInputClearButton" class="chatbot-input-tool" type="button" title="Limpar texto" aria-label="Limpar pesquisa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+          <button id="chatbotMicrophoneButton" class="chatbot-input-tool" type="button" title="Ditar pergunta" aria-label="Usar microfone para ditar pergunta" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button>
+          </div>
+          <button class="chatbot-send" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg><span>Enviar</span></button>
+        </div>
+      </div>
+
+    </form>
+  </aside>
+
+
+
+  <dialog id="e059HeatHelpDialog" class="decision-help-dialog e046-unified-modal e059-help-dialog" aria-labelledby="e059HeatHelpTitle">
+    <div class="decision-help-dialog__heading">
+      <div><span class="section-kicker">LEITURA DO MAPA DE CALOR</span><h2 id="e059HeatHelpTitle">Como interpretar o mapa de calor de movimentações</h2></div>
+      <button id="e059HeatHelpClose" class="dialog-close" type="button" aria-label="Fechar explicação do mapa de calor">×</button>
+    </div>
+    <div id="e059HeatHelpContent" class="method-dialog-content e059-help-dialog__content" aria-live="polite">Carregando informações do contexto selecionado.</div>
+  </dialog>
+
+  <dialog id="forecastMethodDialog" class="decision-help-dialog forecast-method-dialog e046-unified-modal" aria-labelledby="forecastMethodTitle">
+    <div class="decision-help-dialog__heading">
+      <div><span class="section-kicker">MÉTODO ANALÍTICO</span><h2 id="forecastMethodTitle">Como funciona a projeção de eficiência</h2></div>
+      <button id="forecastMethodClose" class="dialog-close" type="button" aria-label="Fechar explicação do método">×</button>
+    </div>
+    <div class="method-dialog-content">
+      <p><strong>Natureza dos dados.</strong> Nesta versão, a série diária é calculada localmente a partir da referência mensal da fábrica e de variações determinísticas. Ela não é um histórico de medições coletadas. A projeção é um cenário analítico ilustrativo, não uma previsão validada em produção.</p>
+      <h3>1. Preparação e suavização</h3>
+      <p>A partir dos valores diários do período selecionado, é calculada uma média móvel de até sete dias para reduzir oscilações pontuais. Para os primeiros dias do mês, a janela utiliza somente a quantidade de dias disponível.</p>
+      <div class="method-formula">Média móvel = soma dos valores dos últimos dias ÷ quantidade de dias da janela</div>
+      <h3>2. Técnica de tendência escolhida</h3>
+      <p>É utilizada <strong>regressão linear por mínimos quadrados</strong> sobre as médias móveis. A inclinação expressa a variação estimada de eficiência, em pontos percentuais por dia. Quando existem menos de duas médias móveis, o cálculo usa os valores diários disponíveis.</p>
+      <div class="method-formula">Inclinação = soma[(dia − média dos dias) × (eficiência − média das eficiências)] ÷ soma[(dia − média dos dias)²]</div>
+      <h3>3. Projeção e dispersão</h3>
+      <p>Os sete pontos seguintes partem do último valor disponível, adicionando a inclinação calculada a cada dia futuro. A faixa visual é ampliada conforme o horizonte e o desvio dos resíduos da regressão. O algoritmo limita a eficiência projetada ao intervalo de zero a cento e vinte por cento.</p>
+      <div class="method-formula">Projeção no dia futuro = último valor + inclinação × quantidade de dias futuros</div>
+      <div class="method-formula">Margem ilustrativa = máximo(0,9; 1,5 × desvio dos resíduos + 0,12 × dias futuros)</div>
+      <h3>4. Como interpretar os resultados</h3>
+      <p>O indicador apresentado como <strong>consistência estimada</strong> é uma heurística interna limitada entre 68% e 96%. <strong>Não é uma probabilidade estatística calibrada nem um intervalo de confiança de 95%.</strong> Para uso preditivo real, serão necessários dados históricos confiáveis, validação temporal, erro fora da amostra e verificação de mudanças de processo.</p>
+      <div id="forecastMethodLive" class="method-live" aria-live="polite">Carregando os parâmetros do período selecionado.</div>
+    </div>
+  </dialog>
+
+  <dialog id="decisionHelpDialog" class="decision-help-dialog e046-unified-modal" aria-labelledby="decisionHelpTitle" aria-describedby="decisionHelpIntro">
+    <div class="decision-help-dialog__heading">
+      <div><span class="section-kicker">CRITÉRIOS DE CAPACIDADE</span><h2 id="decisionHelpTitle">Como a recomendação é calculada</h2></div>
+      <button id="decisionHelpCloseButton" class="dialog-close" type="button" aria-label="Fechar critérios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="method-dialog-content">
+      <section class="e074-reference-info" role="note" aria-labelledby="e074ReferenceTitle">
+        <div class="e074-reference-info__heading"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><strong id="e074ReferenceTitle">Parâmetros de referência utilizados nos cálculos</strong></div>
+        <p><b>Turno diurno:</b> das 07h00 às 16h48.</p>
+        <p><b>Tempo líquido padrão:</b> 7 horas e 48 minutos (468 minutos), podendo variar conforme o turno cadastrado para o produto.</p>
+        <p><b>Eficiência teórica:</b> 85%.</p>
+        <small>Os indicadores de capacidade são calculados com tempo líquido, não com toda a permanência na fábrica. Os horários efetivos do turno podem ser configurados no Operacional.</small>
+      </section>
+      <p id="decisionHelpIntro">O sistema utiliza um <strong>modelo determinístico de capacidade</strong>: converte a demanda diária em minutos de trabalho, estima o efetivo necessário e compara com a equipe presente. Esta etapa não aplica regressão estatística nem calcula custo de alternativas.</p>
+      <h3>1. Trabalho necessário e capacidade por pessoa</h3>
+      <div class="method-formula">Carga de trabalho = meta diária (unidades) × tempo padrão (minutos-homem por unidade)</div>
+      <div class="method-formula">Capacidade efetiva por pessoa = minutos líquidos do turno × 0,85 (com 468 min: 397,8 min-h)</div>
+      <h3>2. Dimensionamento e índice de eficiência</h3>
+      <div class="method-formula">Pessoas necessárias, sem arredondar = carga de trabalho ÷ capacidade efetiva por pessoa</div>
+      <div class="method-formula">Pessoas necessárias para planejamento = arredondamento para cima do resultado anterior</div>
+      <div class="method-formula">Índice de capacidade exibido = 85% × (pessoas presentes ÷ pessoas necessárias sem arredondar)</div>
+      <p>Sem meta diária positiva e tempo de roteiro válido, o índice não deve ser interpretado nem gerar sugestão de empréstimo ou hora extra. O índice mede a <strong>capacidade relativa do efetivo para a meta</strong>, não a eficiência medida diretamente na máquina nem o indicador global de eficiência dos equipamentos. Valores acima de 85% representam margem de pessoal frente à demanda calculada, não prova de maior produtividade individual.</p>
+      <h3>3. Priorização para a tomada de decisão</h3>
+      <ol class="decision-help-steps">
+        <li><strong><span>1</span> Empréstimo entre setores</strong><p>Calcula-se o déficit em pessoas: máximo de zero e a diferença entre necessidade exata e equipe presente, arredondada para cima. A busca percorre os setores da mesma fábrica que possuem excedentes inteiros, reservando cada colaborador apenas uma vez. O empréstimo depende da habilitação e da liberação real.</p></li>
+        <li><strong><span>2</span> Horas extras para o saldo residual</strong><p>Após os empréstimos, calcula-se a carga ainda não atendida. A divisão pelo efetivo disponível e pela eficiência teórica estima minutos adicionais por colaborador. Cento e vinte minutos por colaborador representam somente uma <strong>referência ilustrativa de triagem.</strong> Essa estimativa não autoriza horas extras nem substitui a validação trabalhista e orçamentária.</p></li>
+        <li><strong><span>3</span> Avaliação de reforço estrutural</strong><p>O sistema sinaliza avaliação quando não há colaboradores disponíveis para executar a carga residual ou quando a contingência estimada supera o limite ilustrativo. A contratação só poderá ser indicada após análise da persistência da demanda, custos, treinamento, máquinas, competências, prazos e alternativas.</p></li>
+      </ol>
+      <div class="method-formula">Carga residual = máximo(0; carga total − [presentes + emprestados] × minutos líquidos do turno × 0,85)</div>
+      <div class="method-formula">Horas extras por pessoa, em minutos = carga residual ÷ ([presentes + emprestados] × 0,85)</div>
+      <div class="method-formula">Carga não coberta pela triagem = máximo(0; carga residual − equipe após empréstimo × 120 × 0,85)</div>
+      <h3>4. Exemplo com dados atuais</h3>
+      <div id="decisionHelpLive" class="method-live" aria-live="polite">Carregando o cenário da fábrica selecionada.</div>
+      <p><strong>Limites do modelo:</strong> o quadro ideal é uma estimativa, não um empréstimo ou contratação efetivado. Os indicadores consolidados de capacidade usam média simples das linhas válidas, sem ponderação por carga de trabalho. Não há cadastro validado de custos, disponibilidade de máquinas, recorrência futura da carteira ou impedimentos legais. As recomendações são hipóteses de planejamento que exigem aprovação gerencial.</p>
+    </div>
+  </dialog>
+  </div>
+
+  <script src="base-anual.js?v=E102" defer></script>
+  <script src="compartilhamento.js?v=E102" defer></script>
+  <script src="relatorios.js" defer></script>
+  <script src="config.js?v=E102" defer></script>
+  <script src="script.js?v=E102" defer></script>
+  <script src="operacao-manual.js?v=E102" defer></script>
+  <script src="consultas-gerenciais.js" defer></script>
+  <script src="assistente-local.js" defer></script>
+  <script src="simulador-local.js" defer></script>
+  <script src="ui-enhancements.js?v=E102" defer></script>
+  <script src="observacoes-painel.js" defer></script>
+  <script src="import-central.js" defer></script>
+  <script src="engenharia-processos.js?v=E102" defer></script>
+  <script src="emprestimos.js?v=E102" defer></script>
+  <script src="interface-operacional.js" defer></script>
+  <script src="autenticacao.js?v=E102" defer></script>
+  <script src="interface.js" defer></script>
+  <script src="consistencia-interface.js" defer></script>
+  <script src="seletor-meses.js?v=E096" defer></script>
+  <script src="padrao-modais.js" defer></script>
+  <script src="paineis-laterais.js" defer></script>
+  <script src="preferencias-interface.js" defer></script>
+  <script src="modulos-gerenciais.js?v=E096" defer></script>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true" popover="manual">
+    <span class="toast__icon" aria-hidden="true">✓</span><span id="toastMessage"></span>
+  </div>
+  <script id="e022StartupWatchdog">
+    (function(){
+      'use strict';
+      window.setTimeout(function(){
+        var splash=document.getElementById('splashScreen');
+        if(!splash || !splash.isConnected)return;
+        var body=document.body;
+        if(!body)return;
+        body.classList.add('e016-splash-complete');
+        splash.remove();
+        var message=document.createElement('aside');
+        message.id='e022StartupWarning';
+        message.setAttribute('role','alert');
+        message.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:999999;background:#fff;color:#17243a;border:2px solid #da3443;border-radius:12px;padding:15px 18px;box-shadow:0 8px 30px #0003;max-width:580px;margin:auto;font:14px/1.55 Arial,sans-serif';
+        message.textContent='Não foi possível concluir a inicialização do Sistema Eficiência. Recarregue a página; se a falha persistir, verifique os arquivos extraídos e as permissões de armazenamento do navegador.';
+        var reload=document.createElement('button');
+        reload.type='button';
+        reload.textContent='Recarregar';
+        reload.style.cssText='display:inline-block;margin-left:12px;padding:7px 14px;border:0;border-radius:7px;background:#c52231;color:#fff;font-weight:700;cursor:pointer';
+        reload.addEventListener('click',function(){window.location.reload()});
+        message.appendChild(reload);
+        body.appendChild(message);
+        console.error('E054: proteção de inicialização acionada; a tela principal não concluiu o carregamento.');
+      },7000);
+    })();
+  </script>
+</body>
+</html>

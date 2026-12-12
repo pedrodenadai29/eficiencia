@@ -1,0 +1,294 @@
+{
+  "versao": "E102",
+  "origem": [
+    "Sistema_Eficiencia_E101(1).zip"
+  ],
+  "sha256_zip_baseline": "1cb2ec0170aa335bb2f1abdf1aea7bfee84db2d724c54c799591eb3390f77508",
+  "sha256_baseline": "482f57ca92c8e8c8a899eac0d1bb432710e9cf5376fc7c01e8c8a77b2d6f94d0",
+  "baseline_hash_method": "SHA-256 da lista canonica ordenada por caminho relativo, com uma linha caminho:sha256 por arquivo, excluindo docs/MANIFESTO.json.",
+  "arquivo_count_excluindo_manifesto": 47,
+  "arquivos": [
+    {
+      "caminho": "CHANGELOG.md",
+      "bytes": 49115,
+      "sha256": "a8a04346dcd401671724077864db959fd0d146ddd585fbf5dbcfca4e0a5ee0e6",
+      "finalidade": "documentação"
+    },
+    {
+      "caminho": "INICIAR_EFICIENCIA.bat",
+      "bytes": 467,
+      "sha256": "28ec3a71b21ddb6f3abb724af6e32ad5f503e0ccaca09a8089c998c392eabd01",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "LEIA-ME.txt",
+      "bytes": 4612,
+      "sha256": "3cfb6f300ffe59fc878c1e19b1d355c9732dd9fd4f9c18a59595b33d78bef476",
+      "finalidade": "documentação"
+    },
+    {
+      "caminho": "MODELO_IMPORTACAO_DIARIA.csv",
+      "bytes": 187,
+      "sha256": "1368421b8f3bc1c1971cadee41c744563992c90ad2a969f0b828c2f7996bc644",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "MODELO_IMPORTACAO_DIARIA.xlsx",
+      "bytes": 35739,
+      "sha256": "13008ac0842d7cb239fb5bc1dee112b79b0910b6741cf32b21a8e0e7bc3b2f8a",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "PROJECT_CONTEXT.md",
+      "bytes": 14867,
+      "sha256": "ece02ab5da95c858236b31aed058dabc6a76f2bb045f39743c04e44f098fd7d4",
+      "finalidade": "documentação"
+    },
+    {
+      "caminho": "assets/favicon-f-corporativo.ico",
+      "bytes": 1150,
+      "sha256": "e68412bac4accc107523d37e9825ab0b6299283487511852a66b793825ee89f8",
+      "finalidade": "imagem ou ícone"
+    },
+    {
+      "caminho": "assets/fundo-industrial.webp",
+      "bytes": 160510,
+      "sha256": "99227fbf063b1d6093ccec9e5bbbfb50bfcf8e32ac88efe6dd2cc5def7794f2a",
+      "finalidade": "imagem ou ícone"
+    },
+    {
+      "caminho": "assistente-local.js",
+      "bytes": 37483,
+      "sha256": "645eb7ad16c3023c2dbdd6260185eed4585d04d245dae7079f3340a2e7c49fbd",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "autenticacao.js",
+      "bytes": 15683,
+      "sha256": "9728423810d74bd2212ef11810ddf9087a46c0c03d441ec7a6c12182a745dc4c",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "base-anual.js",
+      "bytes": 16787,
+      "sha256": "c05c7bb6bb59ea14d9910e625579091def549b5a2ce81728fcff10af78194633",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "catalogo-inicial.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "finalidade": "configuração/dados"
+    },
+    {
+      "caminho": "compartilhamento.js",
+      "bytes": 6044,
+      "sha256": "5327abc230788a2bc3724b282cddb4253ae4f6555d073488eb9b28c64d1e99ef",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "consistencia-interface.js",
+      "bytes": 5955,
+      "sha256": "76f6f2fb4d2cb00285088c04a1620d6e2c4946db54e81de9ff8fb80b785bc049",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "consultas-gerenciais.js",
+      "bytes": 17556,
+      "sha256": "46cf36abdf110483941c08de20c8671d58f85aa485ced818b4ffcc9a41556255",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "docs/IMPORTACOES.md",
+      "bytes": 5286,
+      "sha256": "ef0bda12a1545d23c89e33a77762dee394605b927b494bdd7f7b5bbc8824b3ef",
+      "finalidade": "documentação"
+    },
+    {
+      "caminho": "docs/REQUISITOS_ATUAIS.json",
+      "bytes": 12002,
+      "sha256": "9b12e278e3134139272fc56401f28337597e653eeac957cfd547b8fb0c12313b",
+      "finalidade": "documentação"
+    },
+    {
+      "caminho": "docs/VALIDACAO_ATUAL.json",
+      "bytes": 4473,
+      "sha256": "9e07908f8bcd7df7fc902cb62fa2fd11eef318900f8676e519b9df3a035cf478",
+      "finalidade": "documentação"
+    },
+    {
+      "caminho": "emprestimos.js",
+      "bytes": 48155,
+      "sha256": "4bfef54acccc68030fc8b6dd03d5e677bf7cf1bf6ac54d8e2823d18ddd2d969b",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "engenharia-processos.js",
+      "bytes": 85388,
+      "sha256": "5270dd67863c9c6e735d7e8fac579f63a0f9493ae9fda9e1b4e2ea0bdace4e11",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "import-central.js",
+      "bytes": 5261,
+      "sha256": "4ebeffab830ce2d1f9f43eae47d49647977a96dca680602731266113cc7ec259",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "index.html",
+      "bytes": 118996,
+      "sha256": "d47ed8f455aab92dca0513b17e01df7a3dfade770be491466c0b8b600468b244",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "interface-operacional.js",
+      "bytes": 3037,
+      "sha256": "28e361c09c7f28ef804268d910571d2a86e493710794c8d3b346d48516ccd9f9",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "interface.js",
+      "bytes": 8660,
+      "sha256": "db1ea4a2692f7221a05d3e904c5d8e117cf6054857bc65e5917eb9937f9293b3",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "modelos/MODELO_CARGOS.csv",
+      "bytes": 28,
+      "sha256": "c1cabad9a7f1cd7c73c590c244ea538d4ca2fa75f1c848e995986cf2538a35be",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_CARGOS.xlsx",
+      "bytes": 11722,
+      "sha256": "bb9f90868bb6af444b68409e2ff8dddca98e21a09ae58f093103e6254a59d987",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_COLABORADORES.csv",
+      "bytes": 114,
+      "sha256": "dbb1249dc6fc86b2a53676bc48619876dc2f60077df69043d8734aa522b8b7c6",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_COLABORADORES.xlsx",
+      "bytes": 19218,
+      "sha256": "9f229d98cacff922ee743b90b025a6c8aa0b3ece753e89bb997462adfbccbc29",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_FABRICAS.csv",
+      "bytes": 52,
+      "sha256": "7ebac47afd3480971e08da098f2ff7dc58b9df154f0a910e6d7947729017d510",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_FABRICAS.xlsx",
+      "bytes": 12853,
+      "sha256": "ba79a1a94478b9ccdf015147bfb89885b9e5157d0aeaadbc1734682d0f0c465e",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_SETORES.csv",
+      "bytes": 75,
+      "sha256": "dc685dc540a2202e5776017c1b8ecaec8b33aaad040a9f5f76ed63181c502479",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_SETORES.xlsx",
+      "bytes": 14656,
+      "sha256": "af45071c50a17aad70d50fd1a12832cdcbea5cbebdec9979f792cfb9c417c868",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_TEMPOS_ROTEIRO.csv",
+      "bytes": 110,
+      "sha256": "e97e6db9ca97ae7a18de2e0dd1a82b0e81c928571f4b2211d11a8c07eb20fbca",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modelos/MODELO_TEMPOS_ROTEIRO.xlsx",
+      "bytes": 18707,
+      "sha256": "590ec98e6c055ab81e1e9542b959e8673c3d8fd624acc3f0df53f8a5aef8a9bf",
+      "finalidade": "modelo de importação"
+    },
+    {
+      "caminho": "modulos-gerenciais.js",
+      "bytes": 51978,
+      "sha256": "6f70519723f63389b61a8eab1c9c4c10e8f665fece80382fa61881892b9b26b6",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "observacoes-painel.js",
+      "bytes": 2620,
+      "sha256": "024fba101d2a3fd4e606a7333787041fafdc9447891ba0dfc14e0b2c05ba510c",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "operacao-manual.js",
+      "bytes": 18294,
+      "sha256": "e70046799231bdc22fe678bc0a98c5e2f80ee5d7316d0c0c587d6ac74be4d5db",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "padrao-modais.js",
+      "bytes": 761,
+      "sha256": "0769d81534a998d14176936dde10df9742fe4ce48e5ec862aaf8a9d964972756",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "paineis-laterais.js",
+      "bytes": 2670,
+      "sha256": "e431a96ebd2523c105b9d1ba00b093d03081f8ac4b91132c9e7d613adfe4dbc9",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "preferencias-interface.js",
+      "bytes": 3623,
+      "sha256": "eead2a7f94bfad28c4fdd58dcb8b484334070be7ed88cccff4f5032cbee170ec",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "relatorios.js",
+      "bytes": 38246,
+      "sha256": "9496fe5be30b2ceeac58acdb2b40474f8d5ca67d130a5c71e5c7ceaff1a5d8ef",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "script.js",
+      "bytes": 182684,
+      "sha256": "c8fc4cf028289bca2044f9c0d1e2b9b16f90d8d03c6b2a5700d96b13aa59ffd5",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "seletor-meses.js",
+      "bytes": 6312,
+      "sha256": "daaed946a37c6c24c914f7f235aae0dc43f63e25114eb7e2feba8744b7cb8235",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "servidor.py",
+      "bytes": 53895,
+      "sha256": "495ea4739b1cd05f4bd44b36d33a14289e11bfdb4739e44397978ac618e557e6",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "simulador-local.js",
+      "bytes": 10234,
+      "sha256": "4da8c66422066fe289ac47e9458bccb0d9db1f2a92c63aac12fa4cf0413bd6e7",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "sistema.css",
+      "bytes": 1259523,
+      "sha256": "f2d536a914f22aa737fcf111f6eac7f3b26232097e87bad438cc8c5d31557ee6",
+      "finalidade": "execução"
+    },
+    {
+      "caminho": "ui-enhancements.js",
+      "bytes": 97547,
+      "sha256": "5844978b61b7bdbda0181d9b1b8ea75f88a31a7b0bb992d618e125407bae7e11",
+      "finalidade": "execução"
+    }
+  ]
+}

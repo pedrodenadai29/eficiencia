@@ -1,0 +1,130 @@
+{
+  "versao": "E102",
+  "baseline": "Sistema_Eficiencia_E101(1).zip",
+  "requisitos": [
+    "Remover a mensagem de orientação 'Todos os dias do período já estão exibidos' sem substituição por outro texto permanente.",
+    "Explicar a escala do mapa de calor em linguagem simples, explicando em linguagem gerencial o significado das cores e como comparar setores e anos, sem jargão estatístico.",
+    "Pontos observados Diário e Média 7d do gráfico exibem 'valor real'; pontos futuros exibem 'valor projetado'.",
+    "Números Produzido no turno e Meta usam exatamente o mesmo tamanho de fonte, calculado pela menor largura útil entre os dois campos, atualizado após renderização e redimensionamento.",
+    "Lista ativa de empréstimos permanece restrita à data e turno correntes; registros anteriores continuam preservados e acessíveis em Histórico diário.",
+    "Histórico diário inicia com grupos contraídos, aceita filtro por data inicial/final, apresenta no máximo 60 registros mais recentes do intervalo por renderização e usa área rolável interna limitada a 340 px ou 42vh.",
+    "Nenhum registro de empréstimo é apagado ou migrado pela mudança de interface; filtros afetam somente a consulta e apresentação.",
+    "Fluxo de empréstimos é representado por cartões semânticos ordenados: origem/cedente, quantidade transferida e destino/receptor, sem setas pseudo-desenhadas.",
+    "As três etapas numeradas devem ocupar proporções iguais da linha, centralizadas, separadas por duas setas SVG e preservando indicação do estado atual/concluído.",
+    "Preservar regras, permissões, validações, virada diária, cálculos de capacidade, modelos de importação e servidor; ampliar somente a base fictícia isolada.",
+    "Produzido no turno e Meta devem usar uma única escala CSS de fonte baseada na largura do contêiner comum, sem medição circular da largura max-content e sem depender de apontamento para equalizar.",
+    "A explicação do percentil 95 deve caber em uma linha em desktop, com texto conciso; em telas estreitas pode quebrar linha para evitar corte.",
+    "Na matriz de um único dia, o número da barra comparativa deve ficar centralizado na barra.",
+    "O bloco Histórico diário como um todo deve iniciar contraído e expandir ao clicar no cabeçalho; filtros e rolagem interna ficam dentro do disclosure.",
+    "A transferência mantém rótulo legível e alinhamento com origem e destino; pode quebrar linha quando necessário em telas estreitas.",
+    "Nova movimentação e Acompanhamento das movimentações devem ter hierarquia visual distinta, mantendo todas as ações e estados existentes.",
+    "Terminologia do mapa de calor deve usar colaboradores cedidos/recebidos e Colaboradores (pessoas), evitando participações cedidas/recebidas nos rótulos gerenciais.",
+    "Legenda do mapa de calor deve explicar a leitura das cores em linguagem simples, sem referência ao percentil 95.",
+    "Tipografia dos números Produzido e Meta deve reutilizar exatamente o mecanismo e a regra de dimensionamento aprovados na E085; remover overrides E092 que alterem a referência de container query.",
+    "No modal de empréstimos, a borda laranja de recebimentos deve existir somente no bloco pai; o cartão interno não deve duplicar o destaque.",
+    "Cartões Origem, Transferência e Destino devem alinhar cabeçalho numerado em uma linha e valor principal na linha seguinte; quantidade e unidade devem permanecer juntas.",
+    "Tooltips e KPIs do mapa de calor devem aplicar singular/plural: 1 colaborador cedido/recebido; N colaboradores cedidos/recebidos; 1 movimentação; N movimentações.",
+    "Ícones de expansão usam chevron SVG discreto e rotativo; o Histórico diário preserva seu controle de consulta.",
+    "Indicadores do modal de empréstimos e cartões de origem/destino/transferência/status devem usar cores semânticas discretas e consistentes.",
+    "Os contêineres principais Recebidos pelo seu setor, Nova movimentação, Acompanhamento das movimentações e Histórico diário devem compartilhar exatamente a mesma cor de fundo, com bordas de acento próprias para manter a identificação de cada seção.",
+    "Os três indicadores superiores devem ter fundos e bordas claramente distintos: necessidade em âmbar, excedente em verde e pedidos recebidos em violeta; quando houver pedidos pendentes, o indicador de recebimentos pode assumir âmbar para sinalizar ação.",
+    "Os cartões do fluxo devem ter cores claramente distintas: origem/cedente verde-água, transferência azul e destino/receptor violeta.",
+    "Os estados devem usar cores semanticamente distintas: aguardando liberação âmbar, aguardando aceite violeta, em operação verde, recusado vermelho e devolvido/cancelado cinza.",
+    "A paleta cromática do modal deve ter equivalentes com contraste adequado no tema escuro.",
+    "Não alterar regras de empréstimo, permissões, transições, cálculos, dados, histórico ou persistência ao modificar as cores.",
+    "O fundo comum dos contêineres principais deve ser azul-acinzentado, com valor explícito #e4edf5 no tema claro e #202d3b no tema escuro.",
+    "As cores de origem, transferência e destino devem ser visualmente distintas: verde-água, azul e violeta, com contraste de texto superior a 4,5:1.",
+    "Os blocos pais Recebidos pelo seu setor, Nova movimentação e Acompanhamento das movimentações devem permitir expandir e recolher por cabeçalho; Histórico diário mantém seu disclosure próprio.",
+    "Somente os três blocos operacionais pais são recolhíveis; cartões, formulário, seleção, diagnóstico, validação e registros individuais não têm expansão própria. Histórico diário e grupos por data conservam os controles de consulta anteriores.",
+    "A expansão e o recolhimento dos três blocos pais são progressivos (280 ms), respeitam a preferência de movimento reduzido e preservam o estado e os campos selecionados. Reduzir molduras internas e manter as ações.",
+    "As caixas Origem, Transferência e Destino da Nova movimentação devem ter estrutura de duas linhas e mesma altura em cada breakpoint; quantidade e unidade devem aparecer na mesma linha.",
+    "O acompanhamento deve exibir os nomes associados a employeeIds usando o cadastro mestre atual, em linha informativa separada dos cartões de fluxo para não alterar suas dimensões.",
+    "Quando o registro ainda não tiver employeeIds, ou usar liberação por quantidade, a interface deve informar que não há identificação nominal disponível/definida, sem inventar nomes.",
+    "As ações Analisar com [setor] devem aparecer no cabeçalho de Acompanhamento das movimentações, ao lado do resumo de pendências e alinhadas à extremidade direita; devem ser agrupadas por setor de decisão.",
+    "Não alterar autorização, validação, transições, cálculos, esquema de dados, persistência, virada diária ou histórico ao implementar controles de expansão e apresentação nominal.",
+    "O estado vazio do painel analítico deve exibir integralmente ícone, título e descrição, sem altura residual das linhas reais.",
+    "As três seções operacionais e o Histórico diário iniciam recolhidos; seus cabeçalhos têm altura e eixo de título alinhados no desktop.",
+    "Restaurar a caixa de status semântica e o contorno conforme E095, sem restaurar caixas redundantes.",
+    "Não oferecer navegação para Cadastros no diagnóstico; Recusar e Liberar permanecem junto ao texto, com adaptação responsiva e validação intacta.",
+    "Ampliar para 10 fábricas, 100 setores e 100 roteiros; gerar dados fictícios dos novos setores para os últimos 12 meses; preservar a amplitude histórica original em nova simulação isolada, sem registros futuros.",
+    "Autenticar cada acesso operacional por fábrica, setor e senha; não permitir conta de fábrica genérica.",
+    "Apenas Engenharia de Processos pode administrar o cadastro de acessos e senhas por fábrica e setor.",
+    "Utilizar o nome exato do setor como senha inicial de homologação; permitir senha independente posterior para cada vínculo.",
+    "Permitir consulta de eficiência dos demais setores da mesma fábrica sem conceder autoridade operacional sobre eles.",
+    "Somente o setor competente em cada etapa pode decidir a movimentação; o solicitante não pode aprovar por outro setor.",
+    "Restringir acompanhamento, recebimentos e histórico do perfil Fábrica aos movimentos em que o setor autenticado é origem ou destino. Preservar alcance global dos perfis gerenciais.",
+    "Senha inicial do Gerencial: obrigatoriamente configurada por EFICIENCIA_GERENCIAL_SENHA ou EFICIENCIA_ADMIN_SENHA; não definir senha padrão no código.",
+    "Aplicar restrições também no servidor, sem excluir movimentos existentes."
+  ],
+  "decisoes_tecnicas": {
+    "limite_historico_por_renderizacao": 60,
+    "altura_maxima_area_historico": "min(340px, 42vh)",
+    "filtro_historico": {
+      "inicio": "inclusivo",
+      "fim": "inclusivo",
+      "formato": "YYYY-MM-DD"
+    },
+    "arquivamento": "lógico por data/turno; registros permanecem na mesma fonte, sem cópia ou exclusão",
+    "tipografia_producao_meta": "Mecanismo baseado em consistencia-interface.js da E085, reforçado para calcular um único tamanho comum aos dois números com canvas, ResizeObserver e MutationObserver. A regra CSS E092 com container-type local foi removida.",
+    "historico_diario": {
+      "container": "details externo",
+      "estado_inicial": "fechado",
+      "preservacao_estado_durante_atualizacoes": true,
+      "reabertura_modal": "fechado",
+      "limite_registros": 60,
+      "altura_rolagem": "min(340px, 42vh)"
+    },
+    "legenda_mapa_calor": "Cores mais escuras indicam maior volume de colaboradores movimentados. Use os números da legenda para comparar setores; entre anos, confira a legenda de cada ano.",
+    "fluxo_modal": "Cartões Origem, Transferência e Destino compartilham cabeçalho numerado na primeira linha e valor principal na segunda; a quantidade e unidade permanecem juntas. A borda laranja de recebimento fica somente no bloco pai.",
+    "expansao_modal": {
+      "secoes": [
+        "inbox",
+        "create",
+        "requests"
+      ],
+      "duracao_ms": 280,
+      "metodo": "CSS Grid 0fr/1fr, opacidade e chevron SVG",
+      "acessibilidade": "aria-expanded, aria-controls, inert, aria-hidden, prefers-reduced-motion",
+      "filhos_recolhiveis": false,
+      "historico": "consulta anterior preservada",
+      "estado_inicial": "recolhido em todas as quatro secoes"
+    },
+    "simulacao_e101": {
+      "namespace": "facchini.simulacao.e101",
+      "marcador": 4,
+      "codificacao": "row-tuples-v3",
+      "limite_restauracao": 60000,
+      "base_anterior": "inalterada, nao migrada"
+    },
+    "acesso_e102": {
+      "identidade": [
+        "factoryKey",
+        "sectorKey"
+      ],
+      "perfil_cadastro": "processes",
+      "consulta_eficiencia": "setores da fábrica; seleção não altera identidade",
+      "historico_operacional": "from == sectorKey ou to == sectorKey, na própria fábrica",
+      "apontamento": "somente setor autenticado para perfil factory",
+      "migracao": "backup SQLite e desativação de contas genéricas/sem credenciais válidas",
+      "simulacao_access_version": 2,
+      "senha_inicial": "nome exato do setor; somente homologação"
+    }
+  },
+  "notas_e094": {
+    "concordancia": "Singular/plural aplicado a colaborador cedido/recebido e movimentação, inclusive KPIs e aria-labels.",
+    "historico_toggle": "Elemento span real centralizado com Grid, 26x26 px.",
+    "paleta_modal": {
+      "necessidade": "âmbar",
+      "excedente": "verde",
+      "pedidos_recebidos": "azul; âmbar quando há pendências",
+      "cedente": "verde",
+      "receptor": "azul",
+      "transferencia": "azul",
+      "aguardando_liberacao": "âmbar",
+      "aceite": "azul",
+      "em_operacao": "verde",
+      "recusado": "vermelho",
+      "encerrado": "neutro"
+    }
+  }
+}

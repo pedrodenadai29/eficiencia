@@ -1,0 +1,77 @@
+FACCHINI — SISTEMA DE EFICIÊNCIA E102
+05/12/2026
+
+ABRIR COM A BASE FICTÍCIA
+1. Extraia todo o ZIP em uma pasta nova e abra index.html no Chrome ou Edge.
+2. Na primeira abertura, a simulação E101 é preparada em armazenamento
+   separado. O perfil Processos é ativado para acesso às três abas.
+
+Na geração de 05/12/2026: 10 fábricas, 100 setores/produtos/roteiros,
+2.925 colaboradores, 35.190 registros diários, 2.618 registros de empréstimo
+(incluindo 20 pedidos/ofertas do dia) e 10.866 participações efetivadas.
+Os produtos originais têm histórico desde 2024; os novos têm 12 meses de
+histórico. Não há registros futuros. A geração é reproduzível e depende da
+data de abertura. Dados e empréstimos usam compactação reversível no modo
+local. A E102 mantém o namespace E101; o navegador pode isolar o armazenamento
+por caminho. Não apaga dados operacionais de teste existentes.
+Abra sempre o mesmo arquivo e perfil do navegador para preservar os testes.
+O marcador v4 impede regeneração a cada abertura.
+
+MODAL DE EMPRESTIMOS — E102
+As três seções principais e o Histórico diário iniciam recolhidos. Os blocos
+principais têm cabeçalhos alinhados. O fluxo possui status colorido, três
+etapas igualmente distribuídas e setas SVG. O perfil de fábrica atua somente pelo setor autenticado; a seleção de outro
+setor no painel permite consulta, sem conceder permissões de ação. A
+validação não contém atalho para Cadastros; Recusar e Liberar ficam ao lado
+do diagnóstico e a regra de aptidão permanece. O estado vazio do painel
+analítico mostra a mensagem inteira.
+
+ACESSO POR FÁBRICA E SETOR
+Saia do perfil Processos e escolha Fábrica, a fábrica e o setor desejados.
+Na base fictícia, a senha é o nome exato do setor (ex.: Corte).
+Gerencial: usuário gerencial; configure a senha por EFICIENCIA_GERENCIAL_SENHA ou EFICIENCIA_ADMIN_SENHA no ambiente do servidor.
+Engenharia de Processos: único perfil autorizado a configurar acessos.
+Em Cadastros > Acessos, vincule cada conta a uma fábrica e setor; a senha
+pode ser definida individualmente. Sem senha em um cadastro novo de setor,
+será usado o nome exato do setor para homologação. Troque essas senhas
+antes do uso real. Contas antigas sem setor são desativadas; preserve o banco
+e o backup. Acompanhe e consulte o histórico apenas do setor autenticado
+no perfil Fábrica. Perfis gerenciais mantêm consulta global.
+
+PARA A FUTURA ENTRADA EM PRODUÇÃO
+O mesmo pacote inclui INICIAR_EFICIENCIA.bat e servidor.py. O servidor abre o
+mesmo sistema via HTTP e usa SQLite. Com um banco novo, o catálogo, os
+cadastros operacionais, os apontamentos e os empréstimos começam vazios.
+A base fictícia do navegador não é carregada pelo servidor.
+
+1. Se precisar guardar resultados dos testes, exporte-os antes da limpeza.
+   No perfil de teste, exclua somente as chaves locais e de sessão iniciadas
+   por facchini.simulacao.e101. ou facchini_simulacao_e101_. Feche a aba
+   aberta pelo arquivo. Reabrir index.html diretamente recria os dados fictícios.
+2. Defina as credenciais iniciais de Processos e Gerencial no ambiente do
+   servidor. As variáveis são EFICIENCIA_PROCESSOS_SENHA e
+   EFICIENCIA_GERENCIAL_SENHA. A instalação inclui contas de inicialização.
+3. No Windows com Python 3.10+, execute INICIAR_EFICIENCIA.bat. O endereço
+   local é http://127.0.0.1:8003. Também é possível iniciar com o comando
+   python servidor.py --host 127.0.0.1 --port 8003.
+4. Configure os perfis e carregue os cadastros reais pelos modelos. Se já
+   houver um banco real, preserve-o e indique o caminho com --database,
+   após conferir a origem e fazer o backup da base.
+
+IMPORTAÇÕES
+Há modelos CSV UTF-8 e XLSX para seis categorias. Preserve códigos de
+produto e matrículas como texto. A importação de produção diária sincroniza
+a base completa mediante confirmação. Consulte docs/IMPORTACOES.md.
+
+FUNDO E VALIDAÇÃO
+A composição industrial é original, baseada nas referências de interiores
+de fábricas encontradas no catálogo Magnific. A imagem WebP acompanha o
+sistema e funciona sem baixar nada de fora. A aba Operacional possui
+gradiente minimalista próprio, claro e escuro, sem imagem de fundo.
+
+As verificações e limitações da E102 estão em docs/VALIDACAO_ATUAL.json.
+A execução integrada em Chromium utilizou HTML, CSS e scripts reais com
+armazenamento em memória. Foram realizadas também 31 verificações HTTP
+em servidor Python e banco SQLite temporário. A navegação direta no
+ambiente de teste foi bloqueada pela política do navegador; a homologação
+no Chrome/Edge do Windows e no servidor de produção permanece pendente.
