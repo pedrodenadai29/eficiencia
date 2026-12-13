@@ -1,6 +1,8 @@
 # Gestão de Eficiência
 
-**Classificação:** sistema interno · **Visibilidade:** pública · **Baseline:** E102 · **Branch principal:** `main`
+**Demonstração:** Simulação local com dados sintéticos; servidor local opcional. · **Baseline:** E102
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/eficiencia/actions)
 
 ## Visão geral
 
