@@ -1,52 +1,44 @@
-# Gestão de Eficiência
+# Production Efficiency Management
 
-**Demonstração:** Simulação local com dados sintéticos; servidor local opcional. · **Baseline:** E102
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/eficiencia/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/eficiencia/actions)
+## Overview
 
-## Visão geral
+Industrial management platform for production efficiency, capacity, workforce allocation and operational decision support. Public reference baseline: E102; local simulation uses synthetic data.
 
-Sistema web de apoio à gestão de eficiência e capacidade produtiva, com visões gerencial e operacional, cadastros industriais, importações, apontamentos e movimentações de colaboradores entre setores.
+## Features
 
-## Funcionalidades
+- Management and operational views for targets, output, efficiency, capacity and staffing by plant, sector, product and period.
+- Industrial master data, production and routing-time imports in UTF-8 CSV/XLSX.
+- Workforce transfer requests, offers, acceptance/release and history with role restrictions.
+- Excel/PDF reporting, local knowledge assistant and management, process engineering and plant/sector access profiles.
 
-- Acompanhamento de metas, produção, eficiência, capacidade e efetivo por fábrica, setor, produto e período.
-- Consulta operacional por setor e turno.
-- Cadastros de fábricas, setores, cargos, colaboradores, produtos/roteiros e usuários.
-- Importação de produção diária, fábricas, setores, cargos, colaboradores e tempos de roteiro por CSV UTF-8/XLSX.
-- Solicitações, ofertas, aceite/liberação e histórico de empréstimos entre setores, com restrições por perfil.
-- Relatórios gerenciais em Excel/PDF e assistente local de consulta.
-- Perfis Gerencial, Engenharia de Processos e Fábrica/setor; no modo compartilhado, o escopo é validado no servidor.
+## Visual demonstration
 
-## Tecnologias e arquitetura
+![Production efficiency — local demonstration](https://raw.githubusercontent.com/pedrodenadai29/pedrodenadai29/f6f7206f326c75eed7453d5fefc416accbfad204/docs/previews/eficiencia.jpg)
 
-HTML5, CSS3 e JavaScript modular; Python 3.10+ com servidor HTTP e SQLite; CSV UTF-8/XLSX. A aplicação separa a simulação local da persistência compartilhada no servidor. Cookies de sessão HttpOnly e autorização no servidor são utilizados no modo compartilhado.
+Reviewed local access interface; no operational records or credentials are displayed.
 
-## Requisitos e execução
+## Technology stack
 
-**Simulação local:** extraia o repositório e abra `index.html` no Chrome/Edge. A simulação utiliza dados sintéticos no armazenamento local do navegador.
+HTML, CSS, modular JavaScript, Python 3.10+, HTTP server, SQLite, CSV/XLSX. Separate local simulation and shared persistence.
 
-**Servidor compartilhado no Windows:** configure as variáveis de ambiente `EFICIENCIA_GERENCIAL_SENHA` e `EFICIENCIA_PROCESSOS_SENHA` e execute `INICIAR_EFICIENCIA.bat`. Endereço padrão: `http://127.0.0.1:8003`.
+## Installation and usage
 
-Alternativamente, execute `python servidor.py --host 127.0.0.1 --port 8003`. O banco SQLite é criado em `dados/eficiencia.sqlite3`; a base de simulação não é copiada para o servidor.
+For local simulation, open `index.html` in Chrome or Edge. For the shared local Windows server, set `EFICIENCIA_GERENCIAL_SENHA` and `EFICIENCIA_PROCESSOS_SENHA` and run `INICIAR_EFICIENCIA.bat`, or:
 
-## Configuração
+```bash
+python servidor.py --host 127.0.0.1 --port 8003
+```
 
-A senha complementar da simulação pode ser definida em `config.js`, a partir de `config.example.js`. Essa proteção é exclusivamente local e não substitui autenticação/autorização do servidor. Não há senhas padrão embutidas no código versionado.
+Default address: `http://127.0.0.1:8003`. The shared database is created at `dados/eficiencia.sqlite3`; simulation data are not copied. Optional local simulation protection uses `config.js` based on `config.example.js`.
 
-## Dados, segurança e privacidade
+## Data, security and limitations
 
-Bancos, backups, logs, importações operacionais e configurações locais ficam fora do Git. A importação de produção diária pode sincronizar a base completa e remover registros ausentes do arquivo; consulte `docs/IMPORTACOES.md` antes de utilizá-la. A integração TEEP/HCM está em modo mock nesta baseline. Não exponha o servidor à rede sem revisar TLS, autenticação, autorização, firewall e backup.
+The shared mode uses HttpOnly session cookies and server-side authorization; local simulation protection is not equivalent. The TEEP/HCM integration is mocked in this baseline. Daily production import can replace the synchronized dataset; consult the import documentation first. Keep operational data, configuration, backups and logs outside Git. Do not expose the development server without security review.
 
-## Testes e documentação
+## Project documentation
 
-Consulte `PROJECT_CONTEXT.md`, `CHANGELOG.md`, `docs/REQUISITOS_ATUAIS.json`, `docs/IMPORTACOES.md` e as evidências de `docs/`. As validações registradas correspondem à baseline indicada; uma publicação no GitHub não equivale a homologação de produção.
+[Project context](PROJECT_CONTEXT.md) · [Changelog](CHANGELOG.md) · [Import guide](docs/IMPORTACOES.md) · [Security](SECURITY.md)
 
-## Estrutura principal
-
-- `index.html`: shell da aplicação.
-- `script.js` e módulos JS: autenticação, empréstimos, operação manual, engenharia e interface.
-- `compartilhamento.js` e `servidor.py`: comunicação e persistência compartilhada.
-- `sistema.css`, `assets/`: interface e recursos visuais.
-- `modelos/`: modelos de importação.
-- `docs/`: requisitos, importações e evidências.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
